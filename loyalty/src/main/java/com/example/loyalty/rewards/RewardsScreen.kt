@@ -1,5 +1,6 @@
 package com.example.loyalty.rewards
 
+import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,7 +50,7 @@ import androidx.navigation.NavHostController
 import com.example.core.ui.base.BaseComposeScreen
 import com.example.core.ui.components.ToolbarConfiguration
 import com.example.core.ui.dialogs.ProgressDialog
-import com.example.core.ui.theme.Background
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.domain.loyalty.Reward
 import com.example.loyalty.R
 import kotlinx.coroutines.flow.collectLatest
@@ -169,7 +170,7 @@ private fun RewardsScreenContent(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(Background)
+                .background(MaterialTheme.colorScheme.background)
     ) {
         PointsHeader(balance = userBalance)
 
@@ -183,6 +184,7 @@ private fun RewardsScreenContent(
                     text = stringResource(R.string.available_rewards),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
             }
@@ -242,7 +244,7 @@ private fun RewardItem(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         shape = RoundedCornerShape(16.dp)
     ) {
@@ -258,7 +260,8 @@ private fun RewardItem(
                 Text(
                     text = reward.name,
                     fontWeight = FontWeight.Bold,
-                    style = MaterialTheme.typography.bodyLarge
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text =
@@ -267,7 +270,7 @@ private fun RewardItem(
                             reward.pointsRequired
                         ),
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.Gray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
@@ -288,7 +291,7 @@ private fun RedeemButton(
         colors =
             ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
-                disabledContainerColor = Color.LightGray
+                disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant
             )
     ) {
         Text(
@@ -320,18 +323,21 @@ private fun IconConfirmationNumber() {
 }
 
 @Composable
-@Preview(showBackground = true)
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun RewardsScreenContentPreviewSuccess() {
-    val reward =
-        Reward(
-            name = "Cupon de descuento",
-            pointsRequired = 0,
-            discountPercentage = 10
+    SkedulyComposeTheme {
+        val reward =
+            Reward(
+                name = "Cupon de descuento",
+                pointsRequired = 0,
+                discountPercentage = 10
+            )
+        RewardsScreenContent(
+            modifier = Modifier,
+            userBalance = 300,
+            rewards = listOf(reward.copy(id = "45"), reward, reward.copy(id = "hdhd")),
+            onRedeem = {}
         )
-    RewardsScreenContent(
-        modifier = Modifier,
-        userBalance = 300,
-        rewards = listOf(reward.copy(id = "45"), reward, reward.copy(id = "hdhd")),
-        onRedeem = {}
-    )
+    }
 }

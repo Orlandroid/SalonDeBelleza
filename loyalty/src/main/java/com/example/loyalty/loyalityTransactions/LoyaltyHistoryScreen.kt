@@ -1,5 +1,6 @@
 package com.example.loyalty.loyalityTransactions
 
+import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,7 +40,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.core.ui.base.BaseComposeScreen
 import com.example.core.ui.components.ToolbarConfiguration
-import com.example.core.ui.theme.Background
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.domain.loyalty.LoyaltyTransaction
 import com.example.domain.loyalty.LoyaltyTransactionType
 import com.example.loyalty.R
@@ -72,7 +73,7 @@ private fun LoyaltyHistoryScreenContent(uiState: LoyaltyHistoryUiState) {
         modifier =
             Modifier
                 .fillMaxSize()
-                .background(Background)
+                .background(MaterialTheme.colorScheme.background)
     ) {
         if (uiState.transactions.isEmpty() && !uiState.isLoading) {
             EmptyHistory()
@@ -98,7 +99,7 @@ private fun TransactionItem(transaction: LoyaltyTransaction) {
 
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
         shape = RoundedCornerShape(16.dp)
     ) {
@@ -128,12 +129,12 @@ private fun TransactionItem(transaction: LoyaltyTransaction) {
                     text = transaction.description,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = formatDate(transaction.createdAt),
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color.Gray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
@@ -152,7 +153,7 @@ private fun EmptyHistory() {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Text(
             text = stringResource(R.string.no_activity_yet),
-            color = Color.Gray
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
@@ -163,17 +164,20 @@ private fun formatDate(timestamp: Long): String {
 }
 
 @Composable
-@Preview(showBackground = true)
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun LoyaltyHistoryScreenContentPreview() {
-    LoyaltyHistoryScreenContent(
-        LoyaltyHistoryUiState(
-            transactions =
-                listOf(
-                    LoyaltyTransaction(
-                        points = 3800,
-                        description = "Points earned"
+    SkedulyComposeTheme {
+        LoyaltyHistoryScreenContent(
+            LoyaltyHistoryUiState(
+                transactions =
+                    listOf(
+                        LoyaltyTransaction(
+                            points = 3800,
+                            description = "Points earned"
+                        )
                     )
-                )
+            )
         )
-    )
+    }
 }
