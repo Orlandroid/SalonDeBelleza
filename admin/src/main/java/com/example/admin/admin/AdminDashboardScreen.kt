@@ -39,7 +39,11 @@ import androidx.navigation.NavController
 import com.example.admin.R
 import com.example.core.ui.base.BaseComposeScreen
 import com.example.core.ui.components.ToolbarConfiguration
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.domain.AdminAppointmentUiModel
+import com.example.domain.AdminMetrics
+import android.content.res.Configuration
+import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 fun AdminDashboardRoute(
@@ -251,5 +255,35 @@ private fun RejectButton(onReject: () -> Unit) {
         )
         Spacer(modifier = Modifier.width(4.dp))
         Text(text = stringResource(R.string.reject))
+    }
+}
+
+@Composable
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+private fun AdminDashboardPreview() {
+    SkedulyComposeTheme {
+        AdminDashboardScreenContent(
+            uiState = AdminUiState(
+                metrics = AdminMetrics(
+                    totalRevenue = 1500.0,
+                    totalBookings = 24,
+                    activeClientsCount = 18,
+                    pendingAppointmentsCount = 3
+                ),
+                pendingAppointments = listOf(
+                    AdminAppointmentUiModel(
+                        id = "1",
+                        serviceName = "Haircut & Styling",
+                        clientName = "Maria Gomez",
+                        staffName = "Carlos",
+                        date = "15/03/2025",
+                        time = "14:30",
+                        status = "PENDING"
+                    )
+                )
+            ),
+            onEvents = {}
+        )
     }
 }

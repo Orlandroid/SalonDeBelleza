@@ -1,5 +1,6 @@
 package com.example.info.products.categories
 
+import android.content.res.Configuration
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -30,7 +32,7 @@ import com.example.core.ui.components.TextWithArrow
 import com.example.core.ui.components.TextWithArrowConfig
 import com.example.core.ui.components.ToolbarConfiguration
 import com.example.core.ui.dialogs.ProgressDialog
-import com.example.core.ui.theme.Background
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.domain.entities.products.Category
 import com.example.info.R
 import com.example.model.state.models.CategorySource
@@ -95,7 +97,7 @@ private fun CategoriesScreenContent(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(Background),
+                .background(MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         MediumSpacer(orientation = Orientation.VERTICAL)
@@ -138,16 +140,19 @@ private fun Categories(
 }
 
 @Composable
-@Preview(showBackground = true)
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun CategoriesScreenContentPreview() {
-    CategoriesScreenContent(
-        categories =
-            listOf(
-                Category(id = "0", name = "Category 1"),
-                Category(id = "1", name = "Category 2"),
-                Category(id = "2", name = "Category 3"),
-                Category(id = "3", name = "Category 4")
-            ),
-        onEvent = {}
-    )
+    SkedulyComposeTheme {
+        CategoriesScreenContent(
+            categories =
+                listOf(
+                    Category(id = "0", name = "Category 1"),
+                    Category(id = "1", name = "Category 2"),
+                    Category(id = "2", name = "Category 3"),
+                    Category(id = "3", name = "Category 4")
+                ),
+            onEvent = {}
+        )
+    }
 }

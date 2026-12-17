@@ -1,5 +1,6 @@
 package com.example.info.oursttaf
 
+import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -16,10 +17,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -36,7 +37,7 @@ import com.example.core.ui.base.getContentOrNull
 import com.example.core.ui.components.BaseErrorScreen
 import com.example.core.ui.components.ToolbarConfiguration
 import com.example.core.ui.dialogs.ProgressDialog
-import com.example.core.ui.theme.Background
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.info.R
 
 @Composable
@@ -76,7 +77,7 @@ private fun OurStaffScreenContent(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(Background)
+                .background(MaterialTheme.colorScheme.background)
     ) {
         Column(modifier = Modifier.fillMaxHeight(0.15f)) {
             Text(
@@ -86,14 +87,15 @@ private fun OurStaffScreenContent(
                         .padding(top = 8.dp),
                 fontSize = 24.sp,
                 textAlign = TextAlign.Center,
-                text = stringResource(id = R.string.nuestro_staff)
+                text = stringResource(id = R.string.nuestro_staff),
+                color = MaterialTheme.colorScheme.onBackground
             )
         }
         Card(
             modifier = Modifier.fillMaxHeight(),
             colors =
                 CardDefaults.cardColors(
-                    containerColor = Color.White
+                    containerColor = MaterialTheme.colorScheme.surface
                 )
         ) {
             LazyColumn {
@@ -112,7 +114,8 @@ private fun OurStaffItem(user: UserUi) {
             Modifier
                 .fillMaxWidth()
                 .padding(8.dp),
-        border = BorderStroke(1.dp, Color.Black)
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Row(
             modifier =
@@ -138,17 +141,20 @@ private fun OurStaffItem(user: UserUi) {
                 Text(
                     text = "${user.firstName} ${user.lastName}",
                     fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = user.email,
                     fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     text = user.address,
                     fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -156,23 +162,26 @@ private fun OurStaffItem(user: UserUi) {
 }
 
 @Composable
-@Preview(showBackground = true)
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun OurStaffScreenContentPreview() {
-    val user =
-        UserUi(
-            firstName = "Naruto",
-            "Uzumaki",
-            "android@gmail.com",
-            address = "Mexico",
-            image = ""
-        )
-    OurStaffScreenContent(
-        users =
-            listOf(
-                user,
-                user.copy(email = "android4@gmail.com"),
-                user.copy(email = "android1@gmail.com"),
-                user.copy(email = "android2@gmail.com")
+    SkedulyComposeTheme {
+        val user =
+            UserUi(
+                firstName = "Naruto",
+                "Uzumaki",
+                "android@gmail.com",
+                address = "Mexico",
+                image = ""
             )
-    )
+        OurStaffScreenContent(
+            users =
+                listOf(
+                    user,
+                    user.copy(email = "android4@gmail.com"),
+                    user.copy(email = "android1@gmail.com"),
+                    user.copy(email = "android2@gmail.com")
+                )
+        )
+    }
 }

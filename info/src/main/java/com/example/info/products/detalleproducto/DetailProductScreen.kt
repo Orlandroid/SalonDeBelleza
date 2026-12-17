@@ -1,5 +1,6 @@
 package com.example.info.products.detalleproducto
 
+import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -20,7 +21,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -38,8 +38,7 @@ import com.example.core.ui.base.getContentOrNull
 import com.example.core.ui.components.BaseErrorScreen
 import com.example.core.ui.components.ToolbarConfiguration
 import com.example.core.ui.dialogs.ProgressDialog
-import com.example.core.ui.theme.AlwaysBlack
-import com.example.core.ui.theme.Background
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.core.util.toCurrencyString
 import com.example.domain.Product
 import com.example.info.R
@@ -96,7 +95,7 @@ private fun DetailProductScreenContent(
     Column(
         modifier
             .fillMaxSize()
-            .background(Background),
+            .background(MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Card(
@@ -104,7 +103,7 @@ private fun DetailProductScreenContent(
                 Modifier
                     .padding(16.dp)
                     .fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = Color.White)
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -153,7 +152,7 @@ fun DText(
         text = text,
         fontSize = 24.sp,
         fontWeight = fontWeight,
-        color = AlwaysBlack,
+        color = MaterialTheme.colorScheme.onSurface,
         modifier =
             modifier
                 .padding(bottom = 16.dp)
@@ -165,7 +164,10 @@ fun DText(
 }
 
 @Composable
-@Preview(showBackground = true)
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 fun DetailProductScreenContentPreview() {
-    DetailProductScreenContent(product = Product.dummyProduct())
+    SkedulyComposeTheme {
+        DetailProductScreenContent(product = Product.dummyProduct())
+    }
 }

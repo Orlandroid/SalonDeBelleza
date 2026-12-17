@@ -1,5 +1,6 @@
 package com.example.info.products.products
 
+import android.content.res.Configuration
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -30,7 +31,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -50,8 +50,7 @@ import com.example.core.ui.components.BaseErrorScreen
 import com.example.core.ui.components.ButtonWithIcon
 import com.example.core.ui.components.ToolbarConfiguration
 import com.example.core.ui.dialogs.ProgressDialog
-import com.example.core.ui.theme.AlwaysWhite
-import com.example.core.ui.theme.Background
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.core.util.toCurrencyString
 import com.example.domain.Product
 import com.example.info.R
@@ -142,7 +141,7 @@ private fun ProductsScreenContent(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(Background)
+                .background(MaterialTheme.colorScheme.background)
     ) {
         ContainerImageCart {
             Image(
@@ -201,7 +200,7 @@ private fun ItemProduct(
         onClick = {
             onEvents(ProductScreenEvents.OnProductClicked(product))
         },
-        colors = CardDefaults.cardColors(containerColor = AlwaysWhite)
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Spacer(modifier = Modifier.height(16.dp))
         ButtonAdd(product = product, onEvents = onEvents)
@@ -217,7 +216,8 @@ private fun ItemProduct(
             maxLines = 2,
             minLines = 2,
             overflow = TextOverflow.Ellipsis,
-            style = MaterialTheme.typography.bodyMedium
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface
         )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
@@ -226,7 +226,8 @@ private fun ItemProduct(
                     .align(Alignment.CenterHorizontally)
                     .padding(bottom = 16.dp),
             text = product.price.toCurrencyString(Currency.USD),
-            style = MaterialTheme.typography.titleLarge
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface
         )
     }
 }
@@ -243,7 +244,7 @@ private fun ButtonAdd(
                 id = R.drawable.ic_baseline_add_24
             ),
         buttonText = stringResource(R.string.agregar),
-        backgroundColor = Color.White,
+        backgroundColor = MaterialTheme.colorScheme.surfaceVariant,
         onClick = {
             onEvents(ProductScreenEvents.OnAddProduct(product = product))
         }
@@ -264,18 +265,21 @@ private fun ColumnScope.ImageProduct(productImage: String) {
 }
 
 @Composable
-@Preview(showBackground = true)
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun ProductsScreenContentPreview() {
-    ProductsScreenContent(
-        products =
-            listOf(
-                Product
-                    .dummyProduct()
-                    .copy(title = "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet"),
-                Product.dummyProduct().copy(id = 2),
-                Product.dummyProduct().copy(id = 3),
-                Product.dummyProduct().copy(title = "Solid Gold Petite Micropave", id = 4)
-            ),
-        onEvents = {}
-    )
+    SkedulyComposeTheme {
+        ProductsScreenContent(
+            products =
+                listOf(
+                    Product
+                        .dummyProduct()
+                        .copy(title = "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet"),
+                    Product.dummyProduct().copy(id = 2),
+                    Product.dummyProduct().copy(id = 3),
+                    Product.dummyProduct().copy(title = "Solid Gold Petite Micropave", id = 4)
+                ),
+            onEvents = {}
+        )
+    }
 }
