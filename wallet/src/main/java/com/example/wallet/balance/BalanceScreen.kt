@@ -1,5 +1,6 @@
 package com.example.wallet.balance
 
+import android.content.res.Configuration
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -47,13 +48,8 @@ import com.example.core.ui.base.BaseScreenState
 import com.example.core.ui.base.getContentOrNull
 import com.example.core.ui.components.BaseErrorScreen
 import com.example.core.ui.components.ToolbarConfiguration
-import com.example.core.ui.theme.Background
-import com.example.core.ui.theme.CardSurface
 import com.example.core.ui.theme.DashedLine
-import com.example.core.ui.theme.StatusBarColor
-import com.example.core.ui.theme.TextMuted
-import com.example.core.ui.theme.TextPrimary
-import com.example.core.ui.theme.TextSecondary
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.core.util.toCurrencyString
 import com.example.model.state.models.Currency
 import com.example.wallet.R
@@ -103,7 +99,7 @@ private fun WalletScreenContent(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .background(Background)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(20.dp)
     ) {
         WalletHeader(userName = state.userName)
@@ -132,20 +128,23 @@ private fun RowScope.HistoryButton(onHistoryClick: () -> Unit) {
             Modifier
                 .weight(1f)
                 .height(44.dp),
-        shape = RoundedCornerShape(12.dp)
+        shape = RoundedCornerShape(12.dp),
+        colors = ButtonDefaults.outlinedButtonColors(
+            contentColor = MaterialTheme.colorScheme.onBackground
+        )
     ) {
         Icon(
             imageVector = Icons.Filled.List,
             contentDescription = null,
             modifier = Modifier.size(18.dp),
-            tint = TextPrimary
+            tint = MaterialTheme.colorScheme.onBackground
         )
         Spacer(modifier = Modifier.width(6.dp))
         Text(
             text = stringResource(R.string.history),
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
-            color = TextPrimary
+            color = MaterialTheme.colorScheme.onBackground
         )
     }
 }
@@ -159,7 +158,10 @@ private fun RowScope.TopUpButton(onTopUpClick: () -> Unit) {
                 .weight(1f)
                 .height(44.dp),
         shape = RoundedCornerShape(12.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = StatusBarColor)
+        colors = ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary
+        )
     ) {
         Icon(
             imageVector = Icons.Filled.AddCircle,
@@ -186,13 +188,13 @@ private fun WalletHeader(userName: String) {
             Text(
                 text = stringResource(R.string.good_evening),
                 fontSize = 13.sp,
-                color = TextSecondary
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
                 text = userName,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium,
-                color = TextPrimary
+                color = MaterialTheme.colorScheme.onBackground
             )
         }
 
@@ -201,14 +203,14 @@ private fun WalletHeader(userName: String) {
                 Modifier
                     .size(38.dp)
                     .clip(CircleShape)
-                    .background(StatusBarColor.copy(alpha = 0.12f)),
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = initialsFrom(userName),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
-                color = StatusBarColor
+                color = MaterialTheme.colorScheme.primary
             )
         }
     }
@@ -221,14 +223,14 @@ private fun WalletBalanceCard(state: BalanceUiState) {
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
-                .background(CardSurface)
+                .background(MaterialTheme.colorScheme.surface)
                 .padding(top = 20.dp, start = 20.dp, end = 20.dp)
     ) {
         Text(
             text = stringResource(R.string.wallet_balance),
             fontSize = 12.sp,
             letterSpacing = 0.06.sp,
-            color = TextMuted
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
         Spacer(modifier = Modifier.height(6.dp))
@@ -238,12 +240,12 @@ private fun WalletBalanceCard(state: BalanceUiState) {
                 text = state.balance.toCurrencyString(Currency.USD),
                 fontSize = 34.sp,
                 fontWeight = FontWeight.Medium,
-                color = TextPrimary
+                color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = ".00",
                 fontSize = 16.sp,
-                color = TextMuted,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 3.dp)
             )
         }
@@ -251,7 +253,7 @@ private fun WalletBalanceCard(state: BalanceUiState) {
         Text(
             text = state.currency.name,
             fontSize = 12.sp,
-            color = TextMuted
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
         Spacer(modifier = Modifier.height(18.dp))
@@ -283,7 +285,7 @@ private fun MemberSinceLabel(
                 imageVector = Icons.Filled.CalendarToday,
                 contentDescription = null,
                 modifier = Modifier.size(14.dp),
-                tint = TextMuted
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.width(5.dp))
             Text(
@@ -292,7 +294,7 @@ private fun MemberSinceLabel(
                     formatCreatedAt(createdAtMillis)
                 ),
                 fontSize = 12.sp,
-                color = TextMuted
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         Text(
@@ -302,7 +304,7 @@ private fun MemberSinceLabel(
                     userId.takeLast(5)
                 ),
             fontSize = 12.sp,
-            color = TextMuted
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
@@ -335,10 +337,11 @@ private fun initialsFrom(name: String): String =
 
 private fun formatCreatedAt(millis: Long): String = SimpleDateFormat("MMM yyyy", Locale.getDefault()).format(Date(millis))
 
-@Preview(showBackground = true, showSystemUi = true)
 @Composable
+@Preview(name = "Light Mode", showBackground = true, showSystemUi = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun WalletScreenPreview() {
-    MaterialTheme {
+    SkedulyComposeTheme {
         WalletScreenContent(
             state =
                 BalanceUiState(

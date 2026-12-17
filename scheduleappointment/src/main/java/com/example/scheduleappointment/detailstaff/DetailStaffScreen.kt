@@ -1,5 +1,6 @@
 package com.example.scheduleappointment.detailstaff
 
+import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -32,13 +33,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import com.example.core.ui.base.BaseComposeScreen
 import com.example.core.ui.components.ToolbarConfiguration
-import com.example.core.ui.theme.Background
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.core.util.formatDate
 import com.example.domain.entities.Review
 import com.example.domain.entities.StaffRatingSummary
@@ -76,7 +77,7 @@ private fun DetailStaffScreenContent(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(Background),
+                .background(MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally,
         contentPadding = PaddingValues(bottom = 32.dp)
     ) {
@@ -89,14 +90,15 @@ private fun DetailStaffScreenContent(
                     Modifier
                         .size(150.dp)
                         .clip(CircleShape)
-                        .background(Color.White)
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
             )
 
             Text(
                 modifier = Modifier.padding(top = 24.dp),
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
-                text = staff.name.orEmpty()
+                text = staff.name.orEmpty(),
+                color = MaterialTheme.colorScheme.onBackground
             )
 
             StaffRatingHeader(ratingSummary)
@@ -111,7 +113,7 @@ private fun DetailStaffScreenContent(
                 Text(
                     text = stringResource(R.string.no_reviews_yet),
                     modifier = Modifier.padding(top = 32.dp),
-                    color = Color.Gray,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -128,7 +130,8 @@ private fun LazyListScope.recentComments(recentComments: List<Review>) {
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp, vertical = 8.dp),
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground
         )
     }
 
@@ -155,12 +158,13 @@ private fun StaffRatingHeader(summary: StaffRatingSummary) {
             Text(
                 text = "%.1f".format(summary.averageRating),
                 fontWeight = FontWeight.Bold,
-                fontSize = 20.sp
+                fontSize = 20.sp,
+                color = MaterialTheme.colorScheme.onBackground
             )
         }
         Text(
             text = stringResource(R.string.total_reviews, summary.totalReviews),
-            color = Color.Gray,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.labelMedium
         )
     }
@@ -173,7 +177,7 @@ private fun ReviewItem(review: Review) {
             Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp, vertical = 8.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
@@ -186,11 +190,12 @@ private fun ReviewItem(review: Review) {
                 Text(
                     text = review.userName,
                     fontWeight = FontWeight.Bold,
-                    style = MaterialTheme.typography.bodyLarge
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = formatDate(review.createdAt),
-                    color = Color.Gray,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.labelSmall
                 )
             }
@@ -208,7 +213,7 @@ private fun ReviewItem(review: Review) {
                 Text(
                     text = review.comment,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.DarkGray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -216,10 +221,13 @@ private fun ReviewItem(review: Review) {
 }
 
 @Composable
-@Preview(showBackground = true)
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun DetailStaffScreenPreview() {
-    DetailStaffScreenContent(
-        staff = Staff.mockStaff(),
-        ratingSummary = StaffRatingSummary(4.5, 12, listOf())
-    )
+    SkedulyComposeTheme {
+        DetailStaffScreenContent(
+            staff = Staff.mockStaff(),
+            ratingSummary = StaffRatingSummary(4.5, 12, listOf())
+        )
+    }
 }

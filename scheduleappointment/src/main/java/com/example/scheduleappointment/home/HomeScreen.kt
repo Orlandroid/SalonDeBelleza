@@ -1,5 +1,6 @@
 package com.example.scheduleappointment.home
 
+import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -22,6 +23,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,10 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.core.ui.theme.AlwaysBlack
-import com.example.core.ui.theme.AlwaysWhite
-import com.example.core.ui.theme.Background
-import com.example.core.ui.theme.BackgroundListsMainFlow
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.core.ui.theme.StatusBarColor
 import com.example.core.util.toCurrencyString
 import com.example.model.state.models.Currency
@@ -75,7 +74,7 @@ private fun HomeScreenContent(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(Background),
+                .background(MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Image(
@@ -98,12 +97,14 @@ private fun HomeScreenContent(
             fontSize = 30.sp,
             text = stringResource(id = R.string.app_name),
             fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier
         )
         Text(
             text = stringResource(R.string.home_message),
             fontSize = 16.sp,
-            letterSpacing = (-0.5).sp
+            letterSpacing = (-0.5).sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(
             Modifier
@@ -171,7 +172,7 @@ private fun WalletCard(
         shape = RoundedCornerShape(16.dp),
         colors =
             CardDefaults.cardColors(
-                containerColor = BackgroundListsMainFlow
+                containerColor = MaterialTheme.colorScheme.surface
             ),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
@@ -185,14 +186,14 @@ private fun WalletCard(
                 text = stringResource(R.string.my_wallet),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium,
-                color = AlwaysBlack
+                color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(Modifier.padding(top = 12.dp))
             Text(
                 text = balance,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = AlwaysBlack
+                color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(Modifier.padding(top = 12.dp))
             Row(
@@ -202,11 +203,12 @@ private fun WalletCard(
                 Text(
                     text = stringResource(R.string.show_wallet),
                     fontSize = 14.sp,
-                    color = AlwaysBlack
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Icon(
                     imageVector = Icons.Filled.ArrowForward,
                     contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 2.dp)
                 )
             }
@@ -234,7 +236,8 @@ private fun ButtonSchedule(
     OutlinedButton(
         colors =
             ButtonDefaults.buttonColors(
-                containerColor = AlwaysWhite
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant
             ),
         onClick = {
             event(HomeScreenEvents.NavigateToChoseBranch)
@@ -242,7 +245,6 @@ private fun ButtonSchedule(
         modifier = modifier
     ) {
         Text(
-            color = AlwaysBlack,
             text = stringResource(id = R.string.agendar_button),
             fontFamily = FontFamily.Monospace
         )
@@ -282,11 +284,14 @@ private fun FloatingButtonProfile(
 }
 
 @Composable
-@Preview(showBackground = true)
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun HomeScreenPreview() {
-    HomeScreenContent(
-        walletBalance = "$450.00 USD",
-        event = {},
-        isLoading = true
-    )
+    SkedulyComposeTheme {
+        HomeScreenContent(
+            walletBalance = "$450.00 USD",
+            event = {},
+            isLoading = true
+        )
+    }
 }

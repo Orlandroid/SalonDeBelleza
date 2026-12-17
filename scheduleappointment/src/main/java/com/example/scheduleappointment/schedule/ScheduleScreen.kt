@@ -1,5 +1,6 @@
 package com.example.scheduleappointment.schedule
 
+import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -40,7 +41,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -55,7 +55,7 @@ import com.example.core.navigation.schedule.ScheduleNavigationRoutes
 import com.example.core.ui.base.BaseComposeScreen
 import com.example.core.ui.base.MyDatePickerDialog
 import com.example.core.ui.components.ToolbarConfiguration
-import com.example.core.ui.theme.Background
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.core.util.toCurrencyString
 import com.example.domain.AvailabilitySlot
 import com.example.domain.entities.remote.migration.Staff
@@ -114,7 +114,7 @@ private fun ScheduleScreenContent(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(Background)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(horizontal = 16.dp)
                 .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.Top
@@ -150,6 +150,7 @@ private fun StaffInfo(
     ElevatedCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
@@ -243,7 +244,8 @@ private fun ScheduleInputs(
             Text(
                 text = stringResource(R.string.appointment_details),
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             InputDate(currentDate = date) {
@@ -309,8 +311,8 @@ private fun TimeSlotSelection(
                             FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = MaterialTheme.colorScheme.primary,
                                 selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                                disabledContainerColor = Color.LightGray.copy(alpha = 0.3f),
-                                disabledLabelColor = Color.Gray
+                                disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
                             ),
                         shape = RoundedCornerShape(12.dp)
                     )
@@ -370,8 +372,8 @@ private fun NextButton(
         shape = MaterialTheme.shapes.medium,
         colors =
             ButtonDefaults.buttonColors(
-                containerColor = Color(0xff051721),
-                contentColor = Color.White
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
             )
     ) {
         Text(
@@ -383,29 +385,32 @@ private fun NextButton(
 }
 
 @Composable
-@Preview(showBackground = true, showSystemUi = true)
+@Preview(name = "Light Mode", showBackground = true, showSystemUi = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun ScheduleScreenContentPreview() {
-    ScheduleScreenContent(
-        date = "12/07/2024",
-        time = "10:30",
-        state =
-            ScheduleScreenUiState(
-                branchName = "Zacatecas",
-                currentStaff =
-                    Staff(
-                        id = "",
-                        name = "Orlando",
-                        gender = "male",
-                        image_url = "",
-                        rating = 4
-                    ),
-                availableSlots =
-                    listOf(
-                        AvailabilitySlot("10:00", isAvailable = true),
-                        AvailabilitySlot("10:30", isAvailable = false),
-                        AvailabilitySlot("11:00", isAvailable = true)
-                    )
-            ),
-        onEvents = {}
-    )
+    SkedulyComposeTheme {
+        ScheduleScreenContent(
+            date = "12/07/2024",
+            time = "10:30",
+            state =
+                ScheduleScreenUiState(
+                    branchName = "Zacatecas",
+                    currentStaff =
+                        Staff(
+                            id = "",
+                            name = "Orlando",
+                            gender = "male",
+                            image_url = "",
+                            rating = 4
+                        ),
+                    availableSlots =
+                        listOf(
+                            AvailabilitySlot("10:00", isAvailable = true),
+                            AvailabilitySlot("10:30", isAvailable = false),
+                            AvailabilitySlot("11:00", isAvailable = true)
+                        )
+                ),
+            onEvents = {}
+        )
+    }
 }

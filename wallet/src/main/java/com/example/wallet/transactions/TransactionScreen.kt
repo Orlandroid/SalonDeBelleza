@@ -1,5 +1,6 @@
 package com.example.wallet.transactions
 
+import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,12 +29,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.example.core.navigation.wallet.WalletNavigationRoutes
@@ -42,8 +42,7 @@ import com.example.core.ui.base.BaseScreenState
 import com.example.core.ui.base.getContentOrNull
 import com.example.core.ui.components.BaseErrorScreen
 import com.example.core.ui.components.ToolbarConfiguration
-import com.example.core.ui.theme.AlwaysWhite
-import com.example.core.ui.theme.Background
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.core.util.formatTransactionDate
 import com.example.core.util.toCurrencyString
 import com.example.domain.transaction.Transaction
@@ -100,7 +99,7 @@ private fun TransactionsScreenContent(
             modifier =
                 modifier
                     .fillMaxSize()
-                    .background(Background)
+                    .background(MaterialTheme.colorScheme.background)
         )
         return
     }
@@ -109,7 +108,7 @@ private fun TransactionsScreenContent(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(Background)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(vertical = 8.dp)
     ) {
         items(
@@ -136,7 +135,7 @@ private fun ItemTransaction(
                 .fillMaxWidth()
                 .padding(horizontal = 8.dp, vertical = 4.dp),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = AlwaysWhite),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         onClick = onClick
     ) {
         Row(
@@ -158,13 +157,14 @@ private fun ItemTransaction(
                         },
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = formatTransactionDate(transaction.createdAt, noDateText),
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.Gray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
@@ -172,7 +172,8 @@ private fun ItemTransaction(
 
             Text(
                 text = transaction.amount.toCurrencyString(Currency.USD),
-                style = MaterialTheme.typography.titleMedium
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
             )
         }
     }
@@ -184,7 +185,7 @@ private fun TransactionIcon(type: TransactionType) {
         modifier =
             Modifier
                 .size(40.dp)
-                .background(color = Color(0xFFEFEFEF), shape = CircleShape),
+                .background(color = MaterialTheme.colorScheme.surfaceVariant, shape = CircleShape),
         contentAlignment = Alignment.Center
     ) {
         val icon =
@@ -195,6 +196,7 @@ private fun TransactionIcon(type: TransactionType) {
         Icon(
             imageVector = icon,
             contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(20.dp)
         )
     }
@@ -217,31 +219,39 @@ private fun EmptyTransactions(modifier: Modifier = Modifier) {
         Icon(
             imageVector = Icons.Default.SwapHoriz,
             contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(64.dp)
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = stringResource(R.string.not_transactions),
-            style = MaterialTheme.typography.bodyLarge
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onBackground
         )
     }
 }
 
 @Composable
-@Preview(showBackground = true, showSystemUi = true)
+@Preview(name = "Light Mode", showBackground = true, showSystemUi = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun TransactionsScreenContentPreview() {
-    TransactionsScreenContent(
-        transactions =
-            listOf(
-                Transaction(),
-                Transaction()
-            ),
-        onClick = {}
-    )
+    SkedulyComposeTheme {
+        TransactionsScreenContent(
+            transactions =
+                listOf(
+                    Transaction(),
+                    Transaction()
+                ),
+            onClick = {}
+        )
+    }
 }
 
 @Composable
-@Preview(showBackground = true)
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun TransactionsScreenContentEmptyPreview() {
-    TransactionsScreenContent(transactions = emptyList(), onClick = {})
+    SkedulyComposeTheme {
+        TransactionsScreenContent(transactions = emptyList(), onClick = {})
+    }
 }

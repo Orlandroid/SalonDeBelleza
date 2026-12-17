@@ -1,5 +1,6 @@
 package com.example.wallet.transactionsdetails
 
+import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,14 +28,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.example.core.ui.base.BaseComposeScreen
@@ -42,8 +42,7 @@ import com.example.core.ui.base.BaseScreenState
 import com.example.core.ui.base.getContentOrNull
 import com.example.core.ui.components.BaseErrorScreen
 import com.example.core.ui.components.ToolbarConfiguration
-import com.example.core.ui.theme.AlwaysWhite
-import com.example.core.ui.theme.Background
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.core.util.formatTransactionDate
 import com.example.core.util.toCurrencyString
 import com.example.domain.transaction.Transaction
@@ -95,7 +94,7 @@ private fun TransactionDetailScreenContent(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(Background)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(16.dp)
     ) {
         TransactionHeader(transaction = transaction)
@@ -116,7 +115,7 @@ private fun TransactionHeader(transaction: Transaction) {
             modifier =
                 Modifier
                     .size(64.dp)
-                    .background(color = Color(0xFFEFEFEF), shape = CircleShape),
+                    .background(color = MaterialTheme.colorScheme.surfaceVariant, shape = CircleShape),
             contentAlignment = Alignment.Center
         ) {
             val icon =
@@ -127,6 +126,7 @@ private fun TransactionHeader(transaction: Transaction) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(32.dp)
             )
         }
@@ -136,7 +136,8 @@ private fun TransactionHeader(transaction: Transaction) {
         Text(
             text = transaction.amount.toCurrencyString(Currency.USD),
             style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground
         )
 
         Spacer(modifier = Modifier.height(4.dp))
@@ -144,7 +145,7 @@ private fun TransactionHeader(transaction: Transaction) {
         Text(
             text = transactionTypeLabel(transaction.transactionType),
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.Gray
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
@@ -155,7 +156,7 @@ private fun TransactionDetailsCard(transaction: Transaction) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = AlwaysWhite)
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             DetailRow(
@@ -165,17 +166,26 @@ private fun TransactionDetailsCard(transaction: Transaction) {
                         transactionTypeLabel(transaction.transactionType)
                     }
             )
-            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 12.dp),
+                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
+            )
             DetailRow(
                 label = stringResource(R.string.label_date),
                 value = formatTransactionDate(transaction.createdAt, noDateText)
             )
-            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 12.dp),
+                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
+            )
             DetailRow(
                 label = stringResource(R.string.label_type),
                 value = transactionTypeLabel(transaction.transactionType)
             )
-            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = 12.dp),
+                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
+            )
             DetailRow(
                 label = stringResource(R.string.label_transaction_id),
                 value = transaction.id
@@ -203,13 +213,14 @@ private fun DetailRow(
         Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.Gray
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.width(12.dp))
         Text(
             text = value,
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onSurface,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.End,
@@ -219,16 +230,19 @@ private fun DetailRow(
 }
 
 @Composable
-@Preview(showBackground = true, showSystemUi = true)
+@Preview(name = "Light Mode", showBackground = true, showSystemUi = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun TransactionDetailScreenContentPreview() {
-    TransactionDetailScreenContent(
-        transaction =
-            Transaction(
-                id = "2d72fd48-8939-4331-985a-f9c23dde1f4c",
-                amount = 820,
-                createdAt = System.currentTimeMillis(),
-                description = "",
-                transactionType = TransactionType.MARKETPLACE_PURCHASE
-            )
-    )
+    SkedulyComposeTheme {
+        TransactionDetailScreenContent(
+            transaction =
+                Transaction(
+                    id = "2d72fd48-8939-4331-985a-f9c23dde1f4c",
+                    amount = 820,
+                    createdAt = System.currentTimeMillis(),
+                    description = "",
+                    transactionType = TransactionType.MARKETPLACE_PURCHASE
+                )
+        )
+    }
 }

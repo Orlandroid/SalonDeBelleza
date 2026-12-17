@@ -1,5 +1,6 @@
 package com.example.scheduleappointment.scheduleconfirmation
 
+import android.content.res.Configuration
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -45,9 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.example.core.ui.base.BaseComposeScreen
 import com.example.core.ui.components.ToolbarConfiguration
-import com.example.core.ui.theme.AlwaysBlack
-import com.example.core.ui.theme.AlwaysWhite
-import com.example.core.ui.theme.Background
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.core.util.toCurrencyString
 import com.example.domain.loyalty.PromotionCode
 import com.example.model.state.models.Currency
@@ -104,7 +103,7 @@ private fun ScheduleConfirmationScreenContent(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(Background)
+                .background(MaterialTheme.colorScheme.background)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -115,14 +114,14 @@ private fun ScheduleConfirmationScreenContent(
         Text(
             text = stringResource(id = R.string.confirmacionDeCita),
             style = MaterialTheme.typography.titleLarge,
-            color = AlwaysBlack
+            color = MaterialTheme.colorScheme.onBackground
         )
 
         Spacer(modifier = Modifier.height(24.dp))
 
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = AlwaysWhite),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
             shape = RoundedCornerShape(20.dp)
         ) {
@@ -156,7 +155,7 @@ private fun ScheduleConfirmationScreenContent(
 
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    color = AlwaysBlack.copy(alpha = 0.1f)
+                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
                 )
 
                 PromoCodeSection(
@@ -170,7 +169,7 @@ private fun ScheduleConfirmationScreenContent(
 
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    color = AlwaysBlack.copy(alpha = 0.1f)
+                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
                 )
 
                 val originalPrice = uiState.servicePrice.toDoubleOrNull() ?: 0.0
@@ -204,7 +203,7 @@ private fun PromoCodeSection(
         Text(
             text = stringResource(R.string.promotional_code),
             style = MaterialTheme.typography.labelMedium,
-            color = AlwaysBlack.copy(alpha = 0.6f)
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
         Row(
@@ -227,7 +226,7 @@ private fun PromoCodeSection(
                 colors =
                     OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = MaterialTheme.colorScheme.primary,
-                        unfocusedBorderColor = AlwaysBlack.copy(alpha = 0.2f)
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outline
                     )
             )
             Spacer(modifier = Modifier.width(8.dp))
@@ -235,12 +234,16 @@ private fun PromoCodeSection(
                 onClick = onApply,
                 enabled = !isApplied && promoCode.isNotBlank() && !isLoading,
                 shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.height(52.dp)
+                modifier = Modifier.height(52.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                )
             ) {
                 if (isLoading) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(24.dp),
-                        color = AlwaysWhite,
+                        color = MaterialTheme.colorScheme.onPrimary,
                         strokeWidth = 2.dp
                     )
                 } else {
@@ -282,12 +285,12 @@ private fun PriceSummary(
                 Text(
                     "Subtotal",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = AlwaysBlack.copy(alpha = 0.6f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     originalPrice.toCurrencyString(Currency.USD),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = AlwaysBlack
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
             Spacer(modifier = Modifier.height(4.dp))
@@ -321,7 +324,7 @@ private fun PriceSummary(
             Text(
                 text = stringResource(id = R.string.Total),
                 style = MaterialTheme.typography.titleMedium,
-                color = AlwaysBlack
+                color = MaterialTheme.colorScheme.onSurface
             )
             val finalPrice =
                 if (appliedPromo != null) {
@@ -332,7 +335,7 @@ private fun PriceSummary(
             Text(
                 text = finalPrice.toCurrencyString(Currency.USD),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = Color(0xff051721)
+                color = MaterialTheme.colorScheme.primary
             )
         }
     }
@@ -351,8 +354,8 @@ private fun ConfirmButton(
         shape = RoundedCornerShape(16.dp),
         colors =
             ButtonDefaults.buttonColors(
-                containerColor = Color(0xff051721),
-                contentColor = AlwaysWhite
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
             ),
         onClick = { onClick.invoke() }
     ) {
@@ -382,7 +385,7 @@ private fun DetailRow(
             Image(
                 painter = painterResource(id = iconImage),
                 contentDescription = label,
-                colorFilter = ColorFilter.tint(Color(0xff051721)),
+                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
                 modifier = Modifier.size(sizeIcon)
             )
             Spacer(modifier = Modifier.width(16.dp))
@@ -390,37 +393,40 @@ private fun DetailRow(
                 Text(
                     text = label,
                     style = MaterialTheme.typography.labelSmall,
-                    color = AlwaysBlack.copy(alpha = 0.6f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     text = value,
                     style = MaterialTheme.typography.bodyLarge,
-                    color = AlwaysBlack
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
         }
         if (showDivider) {
             HorizontalDivider(
                 modifier = Modifier.padding(start = 54.dp, end = 16.dp),
-                color = AlwaysBlack.copy(alpha = 0.08f)
+                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.1f)
             )
         }
     }
 }
 
 @Composable
-@Preview(showBackground = true)
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun ScheduleConfirmationScreenContentPreview() {
-    ScheduleConfirmationScreenContent(
-        uiState =
-            ScheduleAppointmentState(
-                servicePrice = "150",
-                date = "12/09/2024",
-                time = "12:30 am",
-                serviceName = "Haircut",
-                branchName = "Zacatecas",
-                staffName = "Orlando"
-            ),
-        event = {}
-    )
+    SkedulyComposeTheme {
+        ScheduleConfirmationScreenContent(
+            uiState =
+                ScheduleAppointmentState(
+                    servicePrice = "150",
+                    date = "12/09/2024",
+                    time = "12:30 am",
+                    serviceName = "Haircut",
+                    branchName = "Zacatecas",
+                    staffName = "Orlando"
+                ),
+            event = {}
+        )
+    }
 }
