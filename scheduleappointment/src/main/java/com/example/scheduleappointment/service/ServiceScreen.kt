@@ -1,6 +1,8 @@
 package com.example.scheduleappointment.service
 
+import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,18 +18,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
@@ -39,7 +41,7 @@ import com.example.core.ui.base.Orientation
 import com.example.core.ui.components.ItemStaff
 import com.example.core.ui.components.TextWithArrowConfig
 import com.example.core.ui.components.ToolbarConfiguration
-import com.example.core.ui.theme.BackgroundListsMainFlow
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.domain.entities.remote.migration.Service
 import com.example.domain.entities.remote.migration.Staff
 import com.example.scheduleappointment.R
@@ -92,7 +94,7 @@ fun ServiceScreen(
 @Composable
 private fun ServiceScreenLoading(modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -112,6 +114,7 @@ private fun ServiceScreenContent(
         modifier =
             modifier
                 .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
                 .padding(all = 8.dp)
     ) {
         MediumSpacer(orientation = Orientation.VERTICAL)
@@ -125,7 +128,7 @@ private fun ServiceScreenContent(
                 Modifier
                     .weight(1f)
                     .fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = BackgroundListsMainFlow)
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             ListServices(
                 listOfServices = listOfServices,
@@ -138,7 +141,7 @@ private fun ServiceScreenContent(
 @Composable
 fun ServiceListItem(config: TextWithArrowConfig) {
     Card(
-        colors = CardDefaults.cardColors(containerColor = BackgroundListsMainFlow),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(config.cardElevation),
         shape = RoundedCornerShape(config.cornerSize),
         modifier =
@@ -148,7 +151,7 @@ fun ServiceListItem(config: TextWithArrowConfig) {
         border =
             BorderStroke(
                 width = 1.dp,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.outline
             ),
         onClick = config.clickOnItem
     ) {
@@ -163,7 +166,8 @@ fun ServiceListItem(config: TextWithArrowConfig) {
             Text(
                 text = config.text,
                 fontSize = config.fontSize,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(Modifier.weight(1f))
         }
@@ -195,12 +199,15 @@ private fun ListServices(
 }
 
 @Composable
-@Preview(showBackground = true)
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun ServiceScreenContentPreview() {
-    ServiceScreenContent(
-        staff = Staff.mockStaff(),
-        branch = "Zacatecas",
-        listOfServices = Service.mockListServices(),
-        clickOnService = {}
-    )
+    SkedulyComposeTheme {
+        ServiceScreenContent(
+            staff = Staff.mockStaff(),
+            branch = "Zacatecas",
+            listOfServices = Service.mockListServices(),
+            clickOnService = {}
+        )
+    }
 }

@@ -1,5 +1,6 @@
 package com.example.scheduleappointment.schedulestaff
 
+import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +25,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,20 +42,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.example.core.navigation.schedule.ScheduleNavigationRoutes
 import com.example.core.ui.base.BaseComposeScreen
 import com.example.core.ui.components.ToolbarConfiguration
-import com.example.core.ui.theme.BackgroundListsMainFlow
-import com.example.core.ui.theme.CardBorder
-import com.example.core.ui.theme.Purple
-import com.example.core.ui.theme.PurpleBorder
-import com.example.core.ui.theme.PurpleLight
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.core.ui.theme.StarColor
-import com.example.core.ui.theme.TextMuted
-import com.example.core.ui.theme.TextPrimary
 import com.example.core.ui.theme.avatarBackgrounds
 import com.example.domain.entities.remote.migration.Staff
 import com.example.scheduleappointment.R
@@ -98,7 +94,9 @@ private fun ScheduleStaffScreenContent(
     onEvents: (ScheduleStaffEvents) -> Unit
 ) {
     Column(
-        modifier.fillMaxSize(),
+        modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(modifier = Modifier.height(16.dp))
@@ -112,13 +110,15 @@ private fun ScheduleStaffScreenContent(
             Text(
                 text = uiState.branchName.orEmpty(),
                 fontSize = 32.sp,
-                style = TextStyle(fontWeight = FontWeight.W900)
+                style = TextStyle(fontWeight = FontWeight.W900),
+                color = MaterialTheme.colorScheme.onBackground
             )
             Spacer(modifier = Modifier.weight(1f))
             Text(
                 modifier = Modifier.padding(end = 16.dp),
                 text = stringResource(R.string.total_stylists, uiState.staffs.size),
-                fontSize = 24.sp
+                fontSize = 24.sp,
+                color = MaterialTheme.colorScheme.onBackground
             )
         }
         Spacer(modifier = Modifier.height(32.dp))
@@ -142,7 +142,7 @@ private fun ListStaffs(
     onEvents: (ScheduleStaffEvents) -> Unit
 ) {
     Card(
-        colors = CardDefaults.cardColors(containerColor = BackgroundListsMainFlow)
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         LazyVerticalGrid(
             modifier = Modifier.padding(8.dp),
@@ -177,8 +177,8 @@ private fun StaffCard(
 
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = Color.White,
-        border = BorderStroke(0.5.dp, CardBorder)
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outline)
     ) {
         Column {
             Box(
@@ -204,7 +204,7 @@ private fun StaffCard(
                     text = staff.name ?: "",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = TextPrimary,
+                    color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -221,7 +221,7 @@ private fun StaffCard(
                     Text(
                         text = staff.rating.toString(),
                         fontSize = 12.sp,
-                        color = TextMuted
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
 
@@ -258,8 +258,8 @@ private fun BoxScope.DetailText(onDetailClick: () -> Unit) {
     Surface(
         onClick = onDetailClick,
         shape = RoundedCornerShape(6.dp),
-        color = Color.White.copy(alpha = 0.9f),
-        border = BorderStroke(0.5.dp, CardBorder),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
+        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outline),
         modifier =
             Modifier
                 .align(Alignment.TopEnd)
@@ -268,7 +268,7 @@ private fun BoxScope.DetailText(onDetailClick: () -> Unit) {
         Text(
             text = stringResource(R.string.detail),
             fontSize = 11.sp,
-            color = TextMuted,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
         )
     }
@@ -285,11 +285,11 @@ private fun ButtonSelect(onSelectClick: () -> Unit) {
         shape = RoundedCornerShape(8.dp),
         colors =
             ButtonDefaults.buttonColors(
-                containerColor = PurpleLight,
-                contentColor = Purple
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             ),
         contentPadding = PaddingValues(0.dp),
-        border = BorderStroke(0.5.dp, PurpleBorder)
+        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
     ) {
         Text(
             text = stringResource(R.string.select),
@@ -304,7 +304,7 @@ private fun SurpriseMeButton(onClick: () -> Unit) {
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(14.dp),
-        color = BackgroundListsMainFlow,
+        color = MaterialTheme.colorScheme.surface,
         modifier =
             Modifier
                 .fillMaxWidth()
@@ -320,13 +320,13 @@ private fun SurpriseMeButton(onClick: () -> Unit) {
                     Modifier
                         .size(36.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color.White),
+                        .background(MaterialTheme.colorScheme.surfaceVariant),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_baseline_list_24),
                     contentDescription = null,
-                    tint = TextPrimary,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp)
                 )
             }
@@ -335,19 +335,19 @@ private fun SurpriseMeButton(onClick: () -> Unit) {
                     text = stringResource(R.string.surprise_me),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = TextPrimary
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = stringResource(R.string.pick_random_stylist),
                     fontSize = 12.sp,
-                    color = TextMuted
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
             Icon(
                 painter = painterResource(id = R.drawable.ic_baseline_list_24),
                 contentDescription = null,
-                tint = TextMuted,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(18.dp)
             )
         }
@@ -355,14 +355,17 @@ private fun SurpriseMeButton(onClick: () -> Unit) {
 }
 
 @Composable
-@Preview(showBackground = true)
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun ScheduleStaffScreenContentPreview() {
-    ScheduleStaffScreenContent(
-        uiState =
-            ScheduleStaffUiState(
-                staffs = Staff.mockStaffList(),
-                branchName = "Zacatecas"
-            ),
-        onEvents = {}
-    )
+    SkedulyComposeTheme {
+        ScheduleStaffScreenContent(
+            uiState =
+                ScheduleStaffUiState(
+                    staffs = Staff.mockStaffList(),
+                    branchName = "Zacatecas"
+                ),
+            onEvents = {}
+        )
+    }
 }
