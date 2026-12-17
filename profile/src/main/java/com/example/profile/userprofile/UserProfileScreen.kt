@@ -1,5 +1,6 @@
 package com.example.profile.userprofile
 
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -63,7 +64,7 @@ import com.example.core.ui.base.getContentOrNull
 import com.example.core.ui.components.BaseErrorScreen
 import com.example.core.ui.components.ToolbarConfiguration
 import com.example.core.ui.components.skeletons.UserProfileScreenSkeleton
-import com.example.core.ui.theme.Background
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.core.util.toCurrencyString
 import com.example.domain.loyalty.Loyalty
 import com.example.domain.loyalty.LoyaltyTier
@@ -130,7 +131,7 @@ private fun UserProfileScreenContent(
     Column(
         modifier
             .fillMaxSize()
-            .background(Background)
+            .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
             .padding(bottom = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -157,7 +158,8 @@ private fun UserProfileScreenContent(
             Text(
                 text = userProfileState.name ?: stringResource(R.string.name_user),
                 fontSize = 24.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground
             )
             Spacer(modifier = Modifier.width(12.dp))
             CircleStatus(statusColor = Color.Green)
@@ -170,7 +172,7 @@ private fun UserProfileScreenContent(
                 Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
             shape = RoundedCornerShape(16.dp)
         ) {
@@ -178,19 +180,19 @@ private fun UserProfileScreenContent(
             HorizontalDivider(
                 Modifier.padding(horizontal = 16.dp),
                 thickness = 0.5.dp,
-                color = Color.LightGray
+                color = MaterialTheme.colorScheme.outline
             )
             BaseLabel(key = stringResource(R.string.phone), value = userProfileState.phone)
             HorizontalDivider(
                 Modifier.padding(horizontal = 16.dp),
                 thickness = 0.5.dp,
-                color = Color.LightGray
+                color = MaterialTheme.colorScheme.outline
             )
             BaseLabel(key = stringResource(R.string.label_email), value = userProfileState.email)
             HorizontalDivider(
                 Modifier.padding(horizontal = 16.dp),
                 thickness = 0.5.dp,
-                color = Color.LightGray
+                color = MaterialTheme.colorScheme.outline
             )
             BaseLabel(
                 key = stringResource(R.string.money),
@@ -230,7 +232,7 @@ private fun LoyaltySection(
             Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         shape = RoundedCornerShape(16.dp),
         onClick = onRedeem
@@ -246,12 +248,12 @@ private fun LoyaltySection(
                         text = stringResource(R.string.my_loyalty),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
                         text = stringResource(R.string.tier_member, tier),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.Gray
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
                         text = stringResource(R.string.view_activity),
@@ -304,7 +306,7 @@ private fun LoyaltySection(
                                 .height(8.dp)
                                 .clip(RoundedCornerShape(4.dp)),
                         color = MaterialTheme.colorScheme.primary,
-                        trackColor = Color.LightGray.copy(alpha = 0.3f)
+                        trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
@@ -315,7 +317,7 @@ private fun LoyaltySection(
                                 nextTier.name.lowercase().replaceFirstChar { it.uppercase() }
                             ),
                         style = MaterialTheme.typography.labelSmall,
-                        color = Color.Gray
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -335,7 +337,7 @@ private fun CouponsSection(coupons: List<PromotionCode>) {
             text = stringResource(R.string.my_cupons),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-            color = Color.Black
+            color = MaterialTheme.colorScheme.onBackground
         )
         Spacer(modifier = Modifier.height(12.dp))
         LazyRow(
@@ -355,7 +357,7 @@ private fun CouponItem(coupon: PromotionCode) {
         modifier =
             Modifier
                 .width(180.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -378,7 +380,7 @@ private fun CouponItem(coupon: PromotionCode) {
                     ),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onSurface
             )
             Spacer(modifier = Modifier.height(4.dp))
             Surface(
@@ -406,14 +408,14 @@ private fun BaseLabel(
         Text(
             text = key,
             fontWeight = FontWeight.Bold,
-            color = Color.Gray,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 12.sp
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = value.orEmpty(),
             fontSize = 16.sp,
-            color = Color.Black
+            color = MaterialTheme.colorScheme.onSurface
         )
     }
 }
@@ -427,7 +429,7 @@ private fun ImageUser(
         Modifier
             .size(144.dp)
             .clip(CircleShape)
-            .border(2.dp, Color.LightGray, CircleShape)
+            .border(2.dp, MaterialTheme.colorScheme.outline, CircleShape)
             .clickable {
                 launchGallery.invoke()
             }
@@ -456,25 +458,28 @@ private fun CircleStatus(statusColor: Color) {
 }
 
 @Composable
-@Preview(showBackground = true)
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun UserProfileScreenContentPreview() {
-    UserProfileScreenContent(
-        userProfileState =
-            UserProfileUiState(
-                name = "Maria",
-                phone = "1234567890",
-                email = "maria@email.com",
-                money = 500L,
-                loyalty = Loyalty(balance = 300, lifetimePoints = 300, tier = LoyaltyTier.BRONZE),
-                coupons =
-                    listOf(
-                        PromotionCode(code = "SALON-123", discountPercentage = 10),
-                        PromotionCode(code = "SALON-ABC", discountPercentage = 20)
-                    ),
-                role = UserRole.ADMIN
-            ),
-        launchGallery = {},
-        navigateToLoyalty = {},
-        onViewHistory = {}
-    )
+    SkedulyComposeTheme {
+        UserProfileScreenContent(
+            userProfileState =
+                UserProfileUiState(
+                    name = "Maria",
+                    phone = "1234567890",
+                    email = "maria@email.com",
+                    money = 500L,
+                    loyalty = Loyalty(balance = 300, lifetimePoints = 300, tier = LoyaltyTier.BRONZE),
+                    coupons =
+                        listOf(
+                            PromotionCode(code = "SALON-123", discountPercentage = 10),
+                            PromotionCode(code = "SALON-ABC", discountPercentage = 20)
+                        ),
+                    role = UserRole.ADMIN
+                ),
+            launchGallery = {},
+            navigateToLoyalty = {},
+            onViewHistory = {}
+        )
+    }
 }

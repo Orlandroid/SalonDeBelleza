@@ -1,5 +1,6 @@
 package com.example.profile.historialdetail
 
+import android.content.res.Configuration
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -13,11 +14,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -33,7 +34,7 @@ import com.example.core.ui.base.getContentOrNull
 import com.example.core.ui.components.BaseErrorScreen
 import com.example.core.ui.components.ToolbarConfiguration
 import com.example.core.ui.dialogs.ProgressDialog
-import com.example.core.ui.theme.Background
+import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.domain.entities.local.AppointmentObject
 import com.example.profile.R
 
@@ -85,7 +86,7 @@ private fun HistoryDetailContent(appointment: AppointmentObject) {
                     .padding(all = 8.dp)
                     .fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White)
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -120,7 +121,7 @@ private fun Container(content: @Composable ColumnScope.() -> Unit) {
         modifier =
             Modifier
                 .fillMaxSize()
-                .background(Background),
+                .background(MaterialTheme.colorScheme.background),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
         content = content
@@ -132,23 +133,26 @@ private fun TextHistory(text: String) {
     Text(
         textAlign = TextAlign.Center,
         text = text,
-        color = Color.Black,
+        color = MaterialTheme.colorScheme.onSurface,
         fontSize = 18.sp,
         modifier = Modifier.padding(top = 16.dp)
     )
 }
 
 @Composable
-@Preview(showBackground = true)
+@Preview(name = "Light Mode", showBackground = true)
+@Preview(name = "Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 private fun HistoryDetailContentPreview() {
-    HistoryDetailContent(
-        appointment =
-            AppointmentObject(
-                establishment = "Zacatecas",
-                employee = "Diego",
-                service = "Delineado de barba y bigote, o cejas",
-                hour = "16:00 pm",
-                date = "01/01/202"
-            )
-    )
+    SkedulyComposeTheme {
+        HistoryDetailContent(
+            appointment =
+                AppointmentObject(
+                    establishment = "Zacatecas",
+                    employee = "Diego",
+                    service = "Delineado de barba y bigote, o cejas",
+                    hour = "16:00 pm",
+                    date = "01/01/2025"
+                )
+        )
+    }
 }
