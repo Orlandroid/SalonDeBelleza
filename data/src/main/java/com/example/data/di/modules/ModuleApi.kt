@@ -1,11 +1,14 @@
 package com.example.data.di.modules
 
 import com.example.data.BuildConfig
+import com.example.data.api.KtorClientProvider
+import com.example.data.api.KtorWebServices
 import com.example.data.api.WebServices
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import io.ktor.client.HttpClient
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -21,6 +24,14 @@ object ModuleApi {
     private const val CONNECT_TIMEOUT = 60L
     private const val READ_TIMEOUT = 60L
     private const val WRITE_TIMEOUT = 30L
+
+    @Singleton
+    @Provides
+    fun provideHttpClient(): HttpClient = KtorClientProvider.client
+
+    @Singleton
+    @Provides
+    fun provideWebServices(httpClient: HttpClient): WebServices = KtorWebServices(httpClient)
 
     @Singleton
     @Provides
@@ -62,8 +73,4 @@ object ModuleApi {
     @Provides
     @Named(RETROFIT_DUMMY_JSON)
     fun provideRetroDummyJson(okHttpClient: OkHttpClient): Retrofit = createRetrofit(okHttpClient, BuildConfig.API_BASE_URL_DUMMY_JSON)
-
-    @Singleton
-    @Provides
-    fun provideWebService(retrofit: Retrofit): WebServices = retrofit.create(WebServices::class.java)
 }
