@@ -26,6 +26,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import io.ktor.client.HttpClient
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -78,27 +79,31 @@ object ModuleRepository {
 
     @Singleton
     @Provides
+    fun provideHttpClient(): HttpClient = com.example.data.api.KtorClientProvider.client
+
+    @Singleton
+    @Provides
     fun provideFakeStoreApi(
-        @FakeStoreRetrofit retrofit: Retrofit
-    ) = retrofit.createApi<FakeStoreApi>()
+        httpClient: HttpClient
+    ): FakeStoreApi = com.example.data.products.fakestore.KtorFakeStoreApi(httpClient)
 
     @Singleton
     @Provides
     fun provideDummyJsonApiV2(
-        @MyDummyJson retrofit: Retrofit
-    ) = retrofit.createApi<DummyJsonApiV2>()
+        httpClient: HttpClient
+    ): DummyJsonApiV2 = com.example.data.products.dummyjson.KtorDummyJsonApi(httpClient)
 
     @Singleton
     @Provides
     fun provideMyDummyApi(
-        @MyDummyRetrofit retrofit: Retrofit
-    ) = retrofit.createApi<MyDummyApi>()
+        httpClient: HttpClient
+    ): MyDummyApi = com.example.data.products.mydummyapi.KtorMyDummyApi(httpClient)
 
     @Singleton
     @Provides
     fun providePlatzyApi(
-        @PlatzyRetrofit retrofit: Retrofit
-    ) = retrofit.create(PlatzyApi::class.java)
+        httpClient: HttpClient
+    ): PlatzyApi = com.example.data.products.platzy.KtorPlatzyApi(httpClient)
 
     @Singleton
     @Provides
