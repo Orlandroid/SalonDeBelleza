@@ -62,4 +62,5 @@ dependencies {
     testImplementation(libs.truth)
     testImplementation(libs.jetbrains.kotlinx.coroutines.test)
     implementation(libs.kotlinSerializationJson)
+    implementation(libs.bundles.koin)
 }

@@ -1,7 +1,14 @@
 package com.example.citassalon.presentacion
 
 import android.app.Application
+import com.example.citassalon.presentacion.di.viewModelModule
 import com.example.data.di.dataModule
+import com.example.di.coroutineModule
+import com.example.domain.di.authDomainModule
+import com.example.domain.di.domainModule
+import com.example.domain.di.infoDomainModule
+import com.example.domain.di.profileDomainModule
+import com.example.domain.usecases.walletDomainModule
 import com.example.info.data.di.infoDataModule
 import dagger.hilt.android.HiltAndroidApp
 import org.koin.android.ext.koin.androidContext
@@ -15,7 +22,17 @@ class Application : Application() {
         startKoin {
             androidLogger()
             androidContext(this@Application)
-            modules(dataModule, infoDataModule)
+            modules(
+                coroutineModule,
+                dataModule,
+                infoDataModule,
+                domainModule,
+                authDomainModule,
+                infoDomainModule,
+                profileDomainModule,
+                walletDomainModule,
+                viewModelModule
+            )
         }
     }
 }
