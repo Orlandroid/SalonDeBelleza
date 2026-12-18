@@ -11,10 +11,8 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.ktx.getValue
 import kotlinx.coroutines.tasks.await
-import javax.inject.Inject
 
 class AdminRepositoryImpl
-    @Inject
     constructor(
         @RootAppointmentsRef private val rootAppointmentsReference: DatabaseReference,
         private val firebaseAuth: FirebaseAuth

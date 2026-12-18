@@ -1,4 +1,5 @@
 package com.example.scheduleappointment.home
+import org.koin.androidx.compose.koinViewModel
 
 import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
@@ -37,7 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.core.ui.theme.StatusBarColor
@@ -48,7 +49,7 @@ import com.example.scheduleappointment.components.WalletCardSkeletons
 
 @Composable
 fun HomeScreen(
-    viewModel: HomeViewModel = hiltViewModel(),
+    viewModel: HomeViewModel = koinViewModel(),
     event: (HomeScreenEvents) -> Unit
 ) {
     val uiState by viewModel.state.collectAsStateWithLifecycle()

@@ -1,10 +1,8 @@
 package com.example.domain.usecases
 
 import com.example.domain.interfaces.EmailValidator
-import javax.inject.Inject
 
 class ValidateFormSignUpUseCase
-    @Inject
     constructor(
         private val emailValidator: EmailValidator
     ) {

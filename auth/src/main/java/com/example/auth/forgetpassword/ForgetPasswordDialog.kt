@@ -1,4 +1,5 @@
 package com.example.auth.forgetpassword
+import org.koin.androidx.compose.koinViewModel
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -36,7 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.auth.R
 import com.example.core.ui.base.Orientation
@@ -53,7 +54,7 @@ fun ForgetPasswordDialog(
     modifier: Modifier = Modifier,
     onDismissRequest: () -> Unit
 ) {
-    val viewmodel = hiltViewModel<ForgetPasswordViewModel>()
+    val viewmodel = koinViewModel<ForgetPasswordViewModel>()
     val uiState by viewmodel.state.collectAsStateWithLifecycle()
     val snackBarHostState = remember { SnackbarHostState() }
     val successMessage = stringResource(R.string.password_changed_successfully)

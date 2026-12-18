@@ -12,10 +12,8 @@ import com.example.model.state.isSuccess
 import com.example.model.state.models.UserRole
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
-import javax.inject.Inject
 
 class SignInWithGoogleUseCase
-    @Inject
     constructor(
         private val authRepository: AuthRepository,
         private val userPreferences: UserPreferences,

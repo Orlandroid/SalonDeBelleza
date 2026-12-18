@@ -5,10 +5,8 @@ import com.example.domain.repository.UserRepository
 import com.example.model.state.ApiResult
 import com.example.model.state.isError
 import com.google.firebase.auth.FirebaseAuth
-import javax.inject.Inject
 
 class SaveUserInformationUseCase
-    @Inject
     constructor(
         private val userRepository: UserRepository,
         private val firebaseAuth: FirebaseAuth

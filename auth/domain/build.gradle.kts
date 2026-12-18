@@ -4,7 +4,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.ksp)
-    id("dagger.hilt.android.plugin")
 }
 
 android {
@@ -40,10 +39,7 @@ dependencies {
     testImplementation(libs.junit4)
     androidTestImplementation(libs.espressoCore)
     androidTestImplementation(libs.testJunit)
-    implementation(libs.bundles.daggerHilt)
     implementation(libs.bundles.koin)
-    ksp(libs.hiltAndroidCompiler)
-    ksp(libs.androidxHiltCompiler)
     implementation(libs.bundles.firebase)
     testImplementation(libs.truth)
     testImplementation(libs.jetbrains.kotlinx.coroutines.test)

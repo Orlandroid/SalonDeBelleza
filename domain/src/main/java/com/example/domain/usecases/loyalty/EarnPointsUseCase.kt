@@ -8,10 +8,8 @@ import com.example.model.state.ApiResult
 import com.example.model.state.getContent
 import com.example.model.state.getErrorMessage
 import com.example.model.state.isError
-import javax.inject.Inject
 
 class EarnPointsUseCase
-    @Inject
     constructor(
         private val repository: LoyaltyRepository
     ) {

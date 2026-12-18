@@ -8,11 +8,8 @@ import com.example.data.remote.model.StaffDto
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
-class KtorWebServices @Inject constructor(
+class KtorWebServices constructor(
     private val client: HttpClient
 ) : WebServices {
     private val baseUrl = BuildConfig.API_BASE_URL_BRANCHES

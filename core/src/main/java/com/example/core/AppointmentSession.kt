@@ -10,8 +10,6 @@ import com.example.domain.entities.remote.migration.Staff
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import javax.inject.Inject
-import javax.inject.Singleton
 
 data class AppointmentDraft(
     val branch: NegoInfo? = null,
@@ -21,9 +19,7 @@ data class AppointmentDraft(
     val time: String = getInitialTime()
 )
 
-@Singleton
 class AppointmentSession
-    @Inject
     constructor() {
         private val _draft = MutableStateFlow(AppointmentDraft())
 

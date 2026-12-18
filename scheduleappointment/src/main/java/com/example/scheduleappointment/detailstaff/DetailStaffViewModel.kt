@@ -9,7 +9,6 @@ import com.example.domain.entities.remote.migration.Staff
 import com.example.domain.usecases.GetStaffRatingUseCase
 import com.example.model.state.getContent
 import com.example.model.state.isSuccess
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -18,7 +17,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class DetailStaffUiState(
     val currentStaff: Staff? = null,
@@ -35,9 +33,7 @@ sealed class ServiceEffects {
     data object NavigateToScheduleAppointment : ServiceEffects()
 }
 
-@HiltViewModel
 class DetailStaffViewModel
-    @Inject
     constructor(
         private val appointmentSession: AppointmentSession,
         private val getStaffRatingUseCase: GetStaffRatingUseCase

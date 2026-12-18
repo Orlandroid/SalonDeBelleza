@@ -5,14 +5,11 @@ import androidx.work.Data
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import com.example.domain.repository.ReminderManager
-import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.TimeUnit
-import javax.inject.Inject
 
 class ReminderManagerImpl
-    @Inject
     constructor(
-        @ApplicationContext private val context: Context
+        private val context: Context
     ) : ReminderManager {
         override fun scheduleReminder(
             serviceName: String,

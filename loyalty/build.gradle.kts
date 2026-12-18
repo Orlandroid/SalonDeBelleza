@@ -31,6 +31,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.bundles.koin)
     implementation(project(":core:model"))
     implementation(project(":di"))
     implementation(project(":domain"))
@@ -46,6 +47,4 @@ dependencies {
     implementation(libs.bundles.composeUi)
     implementation(libs.bundles.compose)
     implementation(libs.bundles.composeMaterial)
-    ksp(libs.hiltAndroidCompiler)
-    ksp(libs.androidxHiltCompiler)
 }

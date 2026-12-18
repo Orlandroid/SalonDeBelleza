@@ -5,10 +5,8 @@ import com.example.domain.repository.LoyaltyRepository
 import com.example.model.state.ApiResult
 import com.example.model.state.getContent
 import com.example.model.state.isError
-import javax.inject.Inject
 
 class SingUpUseCase
-    @Inject
     constructor(
         private val authRepository: AuthRepository,
         private val createWalletUseCase: CreateWalletUseCase,

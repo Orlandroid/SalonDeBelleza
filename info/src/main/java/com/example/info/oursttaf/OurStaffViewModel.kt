@@ -8,7 +8,6 @@ import com.example.domain.entities.remote.dummyUsers.User
 import com.example.domain.repository.BusinessRepository
 import com.example.model.state.getContent
 import com.example.model.state.isSuccess
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,15 +16,12 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class OurStaffUiState(
     val staffs: List<User>
 )
 
-@HiltViewModel
 class OurStaffViewModel
-    @Inject
     constructor(
         private val repository: BusinessRepository,
         @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher

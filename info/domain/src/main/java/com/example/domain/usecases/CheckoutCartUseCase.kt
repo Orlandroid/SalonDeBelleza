@@ -12,10 +12,8 @@ import com.example.model.state.getResultOrNull
 import com.example.model.state.isError
 import com.example.model.state.models.TransactionType
 import java.util.UUID
-import javax.inject.Inject
 
 class CheckoutCartUseCase
-    @Inject
     constructor(
         private val userRepository: UserRepository,
         private val purchaseProductsUseCase: PurchaseProductsUseCase,

@@ -8,9 +8,6 @@ import com.example.domain.transaction.TransactionRepository
 import com.example.model.state.getContent
 import com.example.model.state.getErrorMessage
 import com.example.model.state.isSuccess
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedInject
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
@@ -21,12 +18,10 @@ data class TransactionUiState(
     val transaction: Transaction
 )
 
-@HiltViewModel(assistedFactory = TransactionDetailViewModelFactory::class)
 class TransactionDetailViewmodel
-    @AssistedInject
     constructor(
         private val transactionRepository: TransactionRepository,
-        @Assisted private val transactionId: String
+        private val transactionId: String
     ) : ViewModel() {
         private val _state: MutableStateFlow<BaseScreenState<TransactionUiState>> =
             MutableStateFlow(BaseScreenState.OnLoading)

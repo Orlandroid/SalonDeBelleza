@@ -1,4 +1,5 @@
 package com.example.auth.login
+import org.koin.androidx.compose.koinViewModel
 
 import android.content.Context
 import android.content.res.Configuration
@@ -50,7 +51,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.airbnb.lottie.compose.LottieAnimation
@@ -80,7 +81,7 @@ private const val WEB_CLIENT_ID =
 fun LoginScreen(
     navController: NavController,
     onCloseApplication: () -> Unit,
-    viewModel: LoginViewModel = hiltViewModel()
+    viewModel: LoginViewModel = koinViewModel()
 ) {
     BackHandler {
         onCloseApplication()

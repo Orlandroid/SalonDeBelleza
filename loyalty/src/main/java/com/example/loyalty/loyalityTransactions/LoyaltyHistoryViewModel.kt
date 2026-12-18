@@ -7,13 +7,11 @@ import com.example.domain.loyalty.LoyaltyTransaction
 import com.example.domain.repository.LoyaltyRepository
 import com.example.model.state.ApiResult
 import com.google.firebase.auth.FirebaseAuth
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @Stable
 data class LoyaltyHistoryUiState(
@@ -22,9 +20,7 @@ data class LoyaltyHistoryUiState(
     val error: String? = null
 )
 
-@HiltViewModel
 class LoyaltyHistoryViewModel
-    @Inject
     constructor(
         private val repository: LoyaltyRepository,
         private val auth: FirebaseAuth

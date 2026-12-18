@@ -12,10 +12,8 @@ import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.ktx.getValue
 import com.google.firebase.storage.FirebaseStorage
 import kotlinx.coroutines.tasks.await
-import javax.inject.Inject
 
 class UserRepositoryImpl
-    @Inject
     constructor(
         @param:UsersRef private val databaseReference: DatabaseReference,
         private val firebaseAuth: FirebaseAuth,

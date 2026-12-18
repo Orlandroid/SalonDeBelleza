@@ -1,4 +1,5 @@
 package com.example.scheduleappointment.service
+import org.koin.androidx.compose.koinViewModel
 
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
@@ -29,7 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
@@ -49,7 +50,7 @@ import com.example.scheduleappointment.R
 @Composable
 fun ServiceScreen(
     navController: NavController,
-    viewmodel: ServiceViewModel = hiltViewModel()
+    viewmodel: ServiceViewModel = koinViewModel()
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val uiState = viewmodel.state.collectAsStateWithLifecycle()

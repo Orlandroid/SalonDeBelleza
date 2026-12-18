@@ -9,9 +9,6 @@ import com.example.domain.repository.CategoryRepository
 import com.example.model.state.models.CategorySource
 import com.example.model.state.models.ProductSource
 import com.example.model.state.models.toProductSource
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedInject
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.channels.Channel
@@ -40,13 +37,11 @@ sealed class CategoriesEffects {
     ) : CategoriesEffects()
 }
 
-@HiltViewModel(assistedFactory = CategoriesViewModelFactory::class)
 class CategoriesViewModel
-    @AssistedInject
     constructor(
         private val categoryRepository: CategoryRepository,
         @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
-        @Assisted private val source: CategorySource
+        private val source: CategorySource
     ) : ViewModel() {
         private val _effects = Channel<CategoriesEffects>()
         val effects = _effects.receiveAsFlow()

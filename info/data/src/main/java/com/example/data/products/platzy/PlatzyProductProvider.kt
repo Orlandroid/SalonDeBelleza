@@ -4,10 +4,8 @@ import com.example.data.products.commons.category.CategoryProvider
 import com.example.data.products.commons.product.ProductProvider
 import com.example.domain.Product
 import com.example.domain.entities.products.Category
-import javax.inject.Inject
 
 class PlatzyProductProvider
-    @Inject
     constructor(
         private val api: PlatzyApi
     ) : ProductProvider,

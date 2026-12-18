@@ -3,12 +3,8 @@ package com.example.data.products.mydummyapi
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
 class KtorMyDummyApi
-    @Inject
     constructor(
         private val client: HttpClient
     ) : MyDummyApi {

@@ -13,14 +13,12 @@ import com.example.model.state.getContent
 import com.example.model.state.isSuccess
 import com.example.model.state.models.UserRole
 import com.example.profile.mappers.toUiState
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 sealed class UserProfileEffects {
     object OpenCamera : UserProfileEffects()
@@ -40,9 +38,7 @@ data class UserProfileUiState(
     val role: UserRole = UserRole.CUSTOMER
 )
 
-@HiltViewModel
 class UserProfileViewModel
-    @Inject
     constructor(
         private val getUserInfoUseCase: GetUserInfoUseCase,
         private val userRepository: UserRepository

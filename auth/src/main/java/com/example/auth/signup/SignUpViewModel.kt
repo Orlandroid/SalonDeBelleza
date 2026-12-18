@@ -14,7 +14,6 @@ import com.example.domain.usecases.ValidateFormSignUpUseCase
 import com.example.model.state.getErrorMessage
 import com.example.model.state.isError
 import com.example.model.state.isSuccess
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,7 +21,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 sealed class SingUpEvents {
     data object OnSignUpClick : SingUpEvents()
@@ -76,8 +74,7 @@ data class SignUpUiState(
     val showDatePicker: Boolean = false
 )
 
-@HiltViewModel
-class SignUpViewModel @Inject constructor(
+class SignUpViewModel constructor(
     private val useCaseValidateForm: ValidateFormSignUpUseCase,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
     private val saveUserInformationUseCase: SaveUserInformationUseCase,

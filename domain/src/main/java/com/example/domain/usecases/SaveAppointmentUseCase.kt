@@ -12,10 +12,8 @@ import com.example.model.state.isError
 import com.example.model.state.isSuccess
 import com.example.model.state.models.TransactionType
 import java.util.UUID
-import javax.inject.Inject
 
 class SaveAppointmentUseCase
-    @Inject
     constructor(
         private val appointmentsRepository: AppointmentsRepository,
         private val purchaseProductsUseCase: PurchaseProductsUseCase,

@@ -6,10 +6,8 @@ import com.example.model.state.getContent
 import com.example.model.state.getErrorMessage
 import com.example.model.state.isError
 import com.example.model.state.models.AppointmentStatus
-import javax.inject.Inject
 
 class CancelAppointmentUseCase
-    @Inject
     constructor(
         private val appointmentsRepository: AppointmentsRepository
     ) {

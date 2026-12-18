@@ -10,12 +10,10 @@ import com.example.domain.di.infoDomainModule
 import com.example.domain.di.profileDomainModule
 import com.example.domain.usecases.walletDomainModule
 import com.example.info.data.di.infoDataModule
-import dagger.hilt.android.HiltAndroidApp
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
 
-@HiltAndroidApp
 class Application : Application() {
     override fun onCreate() {
         super.onCreate()

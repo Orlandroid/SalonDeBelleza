@@ -34,7 +34,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.example.core.ui.base.BaseComposeScreen
@@ -50,17 +49,13 @@ import com.example.model.state.models.Currency
 import com.example.model.state.models.TransactionType
 import com.example.wallet.R
 import com.example.wallet.components.TransactionDetailScreenSkeleton
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun TransactionDetailScreen(
     navController: NavController,
     transactionId: String,
-    viewModel: TransactionDetailViewmodel =
-        hiltViewModel(
-            creationCallback = { factory: TransactionDetailViewModelFactory ->
-                factory.create(transactionId)
-            }
-        )
+    viewModel: TransactionDetailViewmodel = koinViewModel()
 ) {
     val viewState by viewModel.state.collectAsStateWithLifecycle()
     when (viewState) {

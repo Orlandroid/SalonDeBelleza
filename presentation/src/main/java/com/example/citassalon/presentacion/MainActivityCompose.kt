@@ -12,19 +12,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.citassalon.presentacion.appNavigation.AppNavigation
 import com.example.core.ui.components.NoInternetScreen
 import com.example.core.ui.theme.SkedulyComposeTheme
-import dagger.hilt.android.AndroidEntryPoint
+import org.koin.androidx.compose.koinViewModel
 
-@AndroidEntryPoint
 class MainActivityCompose : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            val mainViewModel = hiltViewModel<MainViewModel>()
+            val mainViewModel = koinViewModel<MainViewModel>()
             val isConnected by mainViewModel.isConnected.collectAsStateWithLifecycle()
             SkedulyComposeTheme {
                 Surface(

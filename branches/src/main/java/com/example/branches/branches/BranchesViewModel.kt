@@ -9,7 +9,6 @@ import com.example.di.IoDispatcher
 import com.example.domain.entities.remote.migration.NegoInfo
 import com.example.domain.repository.AppointmentsRepository
 import com.example.model.state.getContent
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.channels.Channel
@@ -21,7 +20,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
 
 sealed class BranchesEffects {
@@ -30,9 +28,7 @@ sealed class BranchesEffects {
     data object GotoBranchInfo : BranchesEffects()
 }
 
-@HiltViewModel
 class BranchViewModel
-    @Inject
     constructor(
         private val repository: AppointmentsRepository,
         @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,

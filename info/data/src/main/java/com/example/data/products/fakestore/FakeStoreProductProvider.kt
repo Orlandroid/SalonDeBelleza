@@ -3,10 +3,8 @@ package com.example.data.products.fakestore
 import com.example.data.products.commons.category.CategoryProvider
 import com.example.data.products.commons.product.ProductProvider
 import com.example.domain.entities.products.Category
-import javax.inject.Inject
 
 class FakeStoreProductProvider
-    @Inject
     constructor(
         private val api: FakeStoreApi
     ) : ProductProvider,

@@ -8,9 +8,8 @@ import com.example.model.state.getContent
 import com.example.model.state.isError
 import com.example.model.state.models.AppointmentStatus
 import com.google.firebase.auth.FirebaseAuth
-import javax.inject.Inject
 
-class CompleteAppointmentUseCase @Inject constructor(
+class CompleteAppointmentUseCase constructor(
     private val appointmentsRepository: AppointmentsRepository,
     private val earnPointsUseCase: EarnPointsUseCase,
     private val firebaseAuth: FirebaseAuth

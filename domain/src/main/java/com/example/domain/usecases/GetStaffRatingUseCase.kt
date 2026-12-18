@@ -4,10 +4,8 @@ import com.example.domain.entities.StaffRatingSummary
 import com.example.domain.repository.ReviewRepository
 import com.example.model.state.ApiResult
 import com.example.model.state.getContent
-import javax.inject.Inject
 
 class GetStaffRatingUseCase
-    @Inject
     constructor(
         private val reviewRepository: ReviewRepository
     ) {

@@ -7,7 +7,6 @@ import com.example.domain.repository.LoyaltyRepository
 import com.example.domain.usecases.loyalty.RedeemRewardUseCase
 import com.example.model.state.ApiResult
 import com.google.firebase.auth.FirebaseAuth
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,7 +14,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class RewardsUiState(
     val userBalance: Int = 0,
@@ -43,9 +41,7 @@ sealed class RewardsEffects {
     ) : RewardsEffects()
 }
 
-@HiltViewModel
 class RewardsViewModel
-    @Inject
     constructor(
         private val redeemRewardUseCase: RedeemRewardUseCase,
         private val loyaltyRepository: LoyaltyRepository,

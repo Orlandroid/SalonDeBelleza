@@ -21,8 +21,6 @@ import com.example.model.state.getResultOrNull
 import com.example.model.state.isError
 import com.example.model.state.isSuccess
 import com.example.model.state.models.ProductSource
-import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.channels.Channel
@@ -33,7 +31,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 sealed class CartEffects {
     data class OnProductsDeleted(
@@ -105,12 +102,9 @@ data class CartUiState(
     val validatingPromo: Boolean = false
 )
 
-@HiltViewModel
-class CartViewModel
-    @Inject
-    constructor(
+class CartViewModel(
         @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
-        @param:ApplicationContext private val context: Context,
+        private val context: Context,
         private val repository: BusinessRepository,
         private val checkoutCartUseCase: CheckoutCartUseCase,
         private val getCartInfoUseCase: GetCartInfoUseCase,

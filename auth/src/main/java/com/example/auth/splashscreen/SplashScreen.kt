@@ -1,4 +1,5 @@
 package com.example.auth.splashscreen
+import org.koin.androidx.compose.koinViewModel
 
 import android.content.res.Configuration
 import androidx.activity.compose.LocalActivity
@@ -23,7 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.example.auth.R
@@ -38,7 +39,7 @@ import com.example.core.ui.theme.SkedulyComposeTheme
 
 @Composable
 fun SplashScreen(
-    viewModel: SplashScreenViewModel = hiltViewModel(),
+    viewModel: SplashScreenViewModel = koinViewModel(),
     navController: NavController,
     goToScheduleNav: () -> Unit
 ) {

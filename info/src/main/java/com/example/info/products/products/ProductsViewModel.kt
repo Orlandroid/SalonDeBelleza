@@ -14,10 +14,6 @@ import com.example.model.state.isError
 import com.example.model.state.isSuccess
 import com.example.model.state.models.ProductSource
 import com.example.model.state.models.toCategorySource
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedInject
-import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.channels.Channel
@@ -68,17 +64,15 @@ data class ProductsUiState(
     val products: List<Product>
 )
 
-@HiltViewModel(assistedFactory = ProductsViewModelFactory::class)
 class ProductsViewModel
-    @AssistedInject
     constructor(
         private val productRepository: ProductsRepository,
         private val categoryRepository: CategoryRepository,
-        @param:ApplicationContext private val context: Context,
+        private val context: Context,
         private val repository: BusinessRepository,
         @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
-        @Assisted private val source: ProductSource,
-        @Assisted private val category: String? = null
+        private val source: ProductSource,
+        private val category: String? = null
     ) : ViewModel() {
         private val _state: MutableStateFlow<BaseScreenState<ProductsUiState>> =
             MutableStateFlow(BaseScreenState.OnLoading)

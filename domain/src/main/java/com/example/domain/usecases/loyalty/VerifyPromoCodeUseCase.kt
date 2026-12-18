@@ -5,10 +5,8 @@ import com.example.domain.repository.LoyaltyRepository
 import com.example.model.state.ApiResult
 import com.example.model.state.getContent
 import com.example.model.state.isError
-import javax.inject.Inject
 
 class VerifyPromoCodeUseCase
-    @Inject
     constructor(
         private val repository: LoyaltyRepository
     ) {

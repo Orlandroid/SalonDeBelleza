@@ -7,9 +7,6 @@ import com.example.di.IoDispatcher
 import com.example.domain.Product
 import com.example.domain.repository.ProductsRepository
 import com.example.model.state.models.ProductSource
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedInject
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,14 +20,12 @@ data class ProductsDetailUiState(
     val product: Product
 )
 
-@HiltViewModel(assistedFactory = ProductDetailViewModelFactory::class)
 class DetailProductViewModel
-    @AssistedInject
     constructor(
         private val productsRepository: ProductsRepository,
         @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
-        @Assisted private val productId: Int,
-        @Assisted private val source: ProductSource
+        private val productId: Int,
+        private val source: ProductSource
     ) : ViewModel() {
         private val _state: MutableStateFlow<BaseScreenState<ProductsDetailUiState>> =
             MutableStateFlow(BaseScreenState.OnLoading)

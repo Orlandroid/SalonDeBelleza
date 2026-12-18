@@ -10,7 +10,6 @@ import com.example.domain.usecases.SignInWithGoogleUseCase
 import com.example.model.state.getContent
 import com.example.model.state.isSuccess
 import com.example.model.state.models.UserRole
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
@@ -21,7 +20,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 sealed class LoginEvents {
     data class OnUserNameChange(
@@ -83,8 +81,7 @@ data class LoginUiState(
     val showDialogPasswordOrEmailWrong: Boolean = false
 )
 
-@HiltViewModel
-class LoginViewModel @Inject constructor(
+class LoginViewModel constructor(
     private val userPreferences: UserPreferences,
     private val emailValidator: EmailValidator,
     private val passwordValidator: PasswordValidator,

@@ -1,4 +1,5 @@
 package com.example.scheduleappointment.scheduleconfirmation
+import org.koin.androidx.compose.koinViewModel
 
 import android.content.res.Configuration
 import androidx.annotation.DrawableRes
@@ -41,7 +42,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.example.core.ui.base.BaseComposeScreen
@@ -56,7 +57,7 @@ import kotlinx.coroutines.flow.collectLatest
 @Composable
 fun ScheduleConfirmationScreen(
     navController: NavController,
-    confirmScheduleViewModel: ConfirmScheduleViewModel = hiltViewModel(),
+    confirmScheduleViewModel: ConfirmScheduleViewModel = koinViewModel(),
     navigateToAppointmentSchedule: () -> Unit
 ) {
     val uiState by confirmScheduleViewModel.uiState.collectAsStateWithLifecycle()

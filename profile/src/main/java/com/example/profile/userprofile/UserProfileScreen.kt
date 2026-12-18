@@ -1,4 +1,5 @@
 package com.example.profile.userprofile
+import org.koin.androidx.compose.koinViewModel
 
 import android.content.res.Configuration
 import android.graphics.Bitmap
@@ -52,7 +53,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
@@ -75,7 +76,7 @@ import com.example.profile.R
 
 @Composable
 fun UserProfileScreen(navController: NavHostController) {
-    val userProfileViewModel: UserProfileViewModel = hiltViewModel()
+    val userProfileViewModel: UserProfileViewModel = koinViewModel()
     val uiState = userProfileViewModel.state.collectAsStateWithLifecycle()
     val imageUserRemote = remember { mutableStateOf<Bitmap?>(null) }
     val galleryLauncher =

@@ -7,10 +7,8 @@ import com.example.model.state.ApiResult
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.ktx.getValue
 import kotlinx.coroutines.tasks.await
-import javax.inject.Inject
 
 class ReviewRepositoryImpl
-    @Inject
     constructor(
         @ReviewsRef private val reviewsRef: DatabaseReference
     ) : ReviewRepository {

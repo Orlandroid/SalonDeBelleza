@@ -34,7 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.navigation.NavController
 import com.example.admin.R
 import com.example.core.ui.base.BaseComposeScreen
@@ -48,7 +48,7 @@ import androidx.compose.ui.tooling.preview.Preview
 @Composable
 fun AdminDashboardRoute(
     navController: NavController,
-    viewModel: AdminViewModel = hiltViewModel()
+    viewModel: AdminViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
 

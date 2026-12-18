@@ -11,7 +11,6 @@ import com.example.model.state.getContent
 import com.example.model.state.getErrorMessage
 import com.example.model.state.isSuccess
 import com.example.model.state.models.AppointmentStatus
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +18,6 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @Stable
 data class AdminUiState(
@@ -43,8 +41,7 @@ sealed class AdminEvents {
     data object OnClearError : AdminEvents()
 }
 
-@HiltViewModel
-class AdminViewModel @Inject constructor(
+class AdminViewModel(
     private val repository: AdminRepository,
     private val getAdminDashboardDataUseCase: GetAdminDashboardDataUseCase
 ) : ViewModel() {

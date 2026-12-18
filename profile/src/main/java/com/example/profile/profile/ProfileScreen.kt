@@ -1,4 +1,5 @@
 package com.example.profile.profile
+import org.koin.androidx.compose.koinViewModel
 
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
@@ -34,7 +35,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.core.navigation.profile.ProfileNavigationRoutes
@@ -57,7 +58,7 @@ import kotlinx.coroutines.flow.collectLatest
 fun ProfileScreen(
     navController: NavHostController,
     onCloseApp: () -> Unit,
-    profileViewModel: ProfileViewModel = hiltViewModel()
+    profileViewModel: ProfileViewModel = koinViewModel()
 ) {
     val onEvents = profileViewModel::onEvents
     val uiState by profileViewModel.uiState.collectAsStateWithLifecycle()

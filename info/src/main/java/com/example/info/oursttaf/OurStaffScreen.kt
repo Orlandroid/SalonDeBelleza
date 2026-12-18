@@ -1,4 +1,5 @@
 package com.example.info.oursttaf
+import org.koin.androidx.compose.koinViewModel
 
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
@@ -27,7 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
@@ -43,7 +44,7 @@ import com.example.info.R
 @Composable
 fun OurStaffScreen(
     navController: NavController,
-    ourStaffViewModel: OurStaffViewModel = hiltViewModel()
+    ourStaffViewModel: OurStaffViewModel = koinViewModel()
 ) {
     val uiState = ourStaffViewModel.state.collectAsStateWithLifecycle()
     when (uiState.value) {

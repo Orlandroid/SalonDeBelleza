@@ -154,7 +154,6 @@ compose = [
     "lifecycleViewmodelCompose",
     "constraintlayoutCompose",
     "lottieCompose",
-    "hiltNavigationCompose",
     "coilCompose",
     "composeRatingbar",
     "navigationCompose",

@@ -1,10 +1,8 @@
 package com.example.data.products.mydummyapi
 
 import com.example.data.products.commons.product.ProductProvider
-import javax.inject.Inject
 
 class MyDummyProductProvider
-    @Inject
     constructor(
         private val api: MyDummyApi
     ) : ProductProvider {

@@ -2,10 +2,8 @@ package com.example.domain.usecases
 
 import com.example.domain.AvailabilitySlot
 import com.example.domain.entities.remote.migration.Schedule
-import javax.inject.Inject
 
 class GetAvailableSlotsUseCase
-    @Inject
     constructor() {
         operator fun invoke(
             schedule: Schedule,

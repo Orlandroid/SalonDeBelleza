@@ -1,4 +1,5 @@
 package com.example.loyalty.rewards
+import org.koin.androidx.compose.koinViewModel
 
 import android.content.res.Configuration
 import androidx.compose.foundation.background
@@ -44,7 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.core.ui.base.BaseComposeScreen
@@ -58,7 +59,7 @@ import kotlinx.coroutines.flow.collectLatest
 @Composable
 fun RewardsScreen(
     navController: NavHostController,
-    viewModel: RewardsViewModel = hiltViewModel()
+    viewModel: RewardsViewModel = koinViewModel()
 ) {
     val uiState by viewModel.state.collectAsStateWithLifecycle()
     var showSuccessDialog by remember { mutableStateOf<RewardsEffects.ShowSuccess?>(null) }

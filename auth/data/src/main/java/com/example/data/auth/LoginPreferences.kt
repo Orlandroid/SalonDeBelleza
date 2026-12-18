@@ -3,13 +3,10 @@ package com.example.data.auth
 import android.content.Context
 import com.example.data.preferences.SecurePreferencesManager
 import com.example.domain.UserPreferences
-import dagger.hilt.android.qualifiers.ApplicationContext
-import javax.inject.Inject
 
 class LoginPreferences
-    @Inject
     constructor(
-        @ApplicationContext context: Context
+        context: Context
     ) : SecurePreferencesManager(context = context),
         UserPreferences {
         companion object {

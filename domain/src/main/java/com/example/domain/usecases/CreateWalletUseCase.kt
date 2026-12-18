@@ -7,11 +7,9 @@ import com.example.model.state.getErrorMessage
 import com.example.model.state.isError
 import com.example.model.state.isSuccess
 import com.example.model.state.models.Currency
-import javax.inject.Inject
 import kotlin.random.Random
 
 class CreateWalletUseCase
-    @Inject
     constructor(
         private val walletRepository: WalletRepository
     ) {

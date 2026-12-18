@@ -1,4 +1,5 @@
 package com.example.wallet.balance
+import org.koin.androidx.compose.koinViewModel
 
 import android.content.res.Configuration
 import androidx.compose.foundation.Canvas
@@ -39,7 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.example.core.navigation.wallet.WalletNavigationRoutes
@@ -61,7 +62,7 @@ import java.util.Locale
 @Composable
 fun WalletScreen(
     navController: NavController,
-    balanceViewModel: BalanceViewmodel = hiltViewModel()
+    balanceViewModel: BalanceViewmodel = koinViewModel()
 ) {
     val viewState by balanceViewModel.state.collectAsStateWithLifecycle()
     when (viewState) {

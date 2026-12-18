@@ -3,12 +3,8 @@ package com.example.data.products.fakestore
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
-import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
 class KtorFakeStoreApi
-    @Inject
     constructor(
         private val client: HttpClient
     ) : FakeStoreApi {

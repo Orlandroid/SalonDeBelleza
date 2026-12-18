@@ -1,4 +1,5 @@
 package com.example.scheduleappointment.schedulestaff
+import org.koin.androidx.compose.koinViewModel
 
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
@@ -42,7 +43,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.example.core.navigation.schedule.ScheduleNavigationRoutes
@@ -58,7 +59,7 @@ import kotlinx.coroutines.flow.collectLatest
 @Composable
 fun ScheduleStaffScreen(
     navController: NavController,
-    viewmodel: ScheduleStaffViewmodel = hiltViewModel()
+    viewmodel: ScheduleStaffViewmodel = koinViewModel()
 ) {
     val uiState = viewmodel.state.collectAsStateWithLifecycle()
     LaunchedEffect(viewmodel) {

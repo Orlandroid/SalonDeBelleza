@@ -1,4 +1,5 @@
 package com.example.info.products.detalleproducto
+import org.koin.androidx.compose.koinViewModel
 
 import android.content.res.Configuration
 import androidx.compose.foundation.background
@@ -28,7 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
@@ -52,15 +53,7 @@ fun DetailProductScreen(
     navController: NavController,
     productId: Int,
     source: ProductSource,
-    productDetailViewModel: DetailProductViewModel =
-        hiltViewModel(
-            creationCallback = { factory: ProductDetailViewModelFactory ->
-                factory.create(
-                    source = source,
-                    productId = productId
-                )
-            }
-        )
+    productDetailViewModel: DetailProductViewModel = koinViewModel()
 ) {
     val uiState = productDetailViewModel.state.collectAsStateWithLifecycle()
     when (uiState.value) {

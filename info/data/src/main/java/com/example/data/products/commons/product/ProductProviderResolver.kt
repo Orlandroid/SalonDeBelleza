@@ -5,10 +5,8 @@ import com.example.data.products.fakestore.FakeStoreProductProvider
 import com.example.data.products.mydummyapi.MyDummyProductProvider
 import com.example.data.products.platzy.PlatzyProductProvider
 import com.example.model.state.models.ProductSource
-import javax.inject.Inject
 
 class ProductProviderResolver
-    @Inject
     constructor(
         private val dummyProvider: DummyJsonProductProvider,
         private val fakeProvider: FakeStoreProductProvider,

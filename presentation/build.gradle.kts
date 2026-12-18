@@ -8,7 +8,6 @@ import org.jlleitschuh.gradle.ktlint.reporter.ReporterType
 plugins {
     id("com.android.application")
     alias(libs.plugins.ksp)
-    id("dagger.hilt.android.plugin")
     id("kotlin-parcelize")
     id("com.google.gms.google-services")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -94,10 +93,7 @@ dependencies {
     androidTestImplementation(libs.espressoCore)
     implementation(libs.bundles.room)
     ksp(libs.roomCompiler)
-    implementation(libs.bundles.daggerHilt)
     implementation(libs.bundles.koin)
-    ksp(libs.hiltAndroidCompiler)
-    ksp(libs.androidxHiltCompiler)
     implementation(platform(libs.firebaseBom))
     implementation(libs.bundles.firebase)
     implementation(libs.glide)

@@ -8,10 +8,8 @@ import com.example.model.state.getContent
 import com.example.model.state.isError
 import com.example.model.state.models.TransactionType
 import java.util.UUID
-import javax.inject.Inject
 
 class PurchaseProductsUseCase
-    @Inject
     constructor(
         private val walletRepository: WalletRepository,
         private val transactionRepository: TransactionRepository

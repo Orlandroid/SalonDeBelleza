@@ -11,10 +11,8 @@ import com.example.model.state.getContent
 import com.example.model.state.getResultOrNull
 import com.example.model.state.isError
 import com.example.model.state.isSuccess
-import javax.inject.Inject
 
 class SubmitAppointmentReviewUseCase
-    @Inject
     constructor(
         private val userRepository: UserRepository,
         private val appointmentsRepository: AppointmentsRepository,

@@ -11,10 +11,8 @@ import com.example.model.state.getErrorMessage
 import com.example.model.state.getResultOrNull
 import com.example.model.state.isSuccess
 import com.example.model.state.models.UserRole
-import javax.inject.Inject
 
 class GetUserInfoUseCase
-    @Inject
     constructor(
         private val userRepository: UserRepository,
         private val walletRepository: WalletRepository,

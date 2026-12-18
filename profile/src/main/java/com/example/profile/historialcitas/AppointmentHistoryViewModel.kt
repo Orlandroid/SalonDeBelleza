@@ -14,7 +14,6 @@ import com.example.model.state.isError
 import com.example.model.state.isSuccess
 import com.example.profile.R
 import com.example.profile.historialcitas.AppointmentHistoryEffects.NavigateToDetail
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -23,7 +22,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @Stable
 data class AppointmentHistoryUiState(
@@ -72,8 +70,7 @@ sealed class AppointmentHistoryEffects {
     ) : AppointmentHistoryEffects()
 }
 
-@HiltViewModel
-class AppointmentHistoryViewModel @Inject constructor(
+class AppointmentHistoryViewModel constructor(
     private val appointmentsRepository: AppointmentsRepository,
     private val completeAppointmentUseCase: CompleteAppointmentUseCase,
     private val submitAppointmentReviewUseCase: SubmitAppointmentReviewUseCase,

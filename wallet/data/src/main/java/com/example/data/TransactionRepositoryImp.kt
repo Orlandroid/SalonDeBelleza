@@ -8,10 +8,8 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.ktx.getValue
 import kotlinx.coroutines.tasks.await
-import javax.inject.Inject
 
 class TransactionRepositoryImp
-    @Inject
     constructor(
         @param:TransactionReference private val databaseReference: DatabaseReference,
         private val firebaseAuth: FirebaseAuth

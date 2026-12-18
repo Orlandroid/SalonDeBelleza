@@ -9,10 +9,8 @@ import com.example.domain.Product
 import com.example.domain.entities.remote.dummyUsers.User
 import com.example.domain.repository.BusinessRepository
 import com.example.model.state.ApiResult
-import javax.inject.Inject
 
 class DefaultBusinessRepository
-    @Inject
     constructor(
         private val productDao: ProductDao,
         private val webServices: WebServices

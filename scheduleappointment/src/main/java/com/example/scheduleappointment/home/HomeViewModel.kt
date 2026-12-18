@@ -5,13 +5,11 @@ import androidx.lifecycle.viewModelScope
 import com.example.domain.repository.WalletRepository
 import com.example.model.state.getContent
 import com.example.model.state.isSuccess
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import javax.inject.Inject
 
 data class HomeUiState(
     val balance: Long = 0L,
@@ -30,9 +28,7 @@ sealed class HomeScreenEvents {
     object NavigateToWallet : HomeScreenEvents()
 }
 
-@HiltViewModel
 class HomeViewModel
-    @Inject
     constructor(
         private val walletRepository: WalletRepository
     ) : ViewModel() {

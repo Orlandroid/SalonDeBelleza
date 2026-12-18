@@ -2,10 +2,8 @@ package com.example.domain.usecases
 
 import com.example.domain.entities.remote.migration.Schedule
 import com.example.domain.timeprovider.TimeProvider
-import javax.inject.Inject
 
 class IsBranchOpenUseCase
-    @Inject
     constructor(
         private val timeProvider: TimeProvider
     ) {

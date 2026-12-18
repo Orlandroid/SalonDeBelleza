@@ -25,7 +25,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.example.core.ui.base.BaseComposeScreen
@@ -37,19 +36,13 @@ import com.example.core.ui.dialogs.ProgressDialog
 import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.domain.entities.local.AppointmentObject
 import com.example.profile.R
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun HistoryDetailScreen(
     navController: NavController,
     appointmentId: String,
-    viewModel: HistoryDetailViewModel =
-        hiltViewModel(
-            creationCallback = { factory: HistoryDetailViewModelFactory ->
-                factory.create(
-                    appointmentId = appointmentId
-                )
-            }
-        )
+    viewModel: HistoryDetailViewModel = koinViewModel()
 ) {
     val uiState = viewModel.uiState.collectAsStateWithLifecycle()
 

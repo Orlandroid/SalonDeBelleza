@@ -9,7 +9,6 @@ import com.example.domain.repository.UserRepository
 import com.example.model.state.getContent
 import com.example.model.state.isSuccess
 import com.example.profile.ProfileMenuProvider
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -18,7 +17,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class ProfileUiState(
     val showAlertCloseSession: Boolean = false,
@@ -56,9 +54,7 @@ sealed class ProfileEffects {
     object NavigateToTermAndCondictions : ProfileEffects()
 }
 
-@HiltViewModel
 class ProfileViewModel
-    @Inject
     constructor(
         private val userRepository: UserRepository,
         private val authRepository: AuthRepository,

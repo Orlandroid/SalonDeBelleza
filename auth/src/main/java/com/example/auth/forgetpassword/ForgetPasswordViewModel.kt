@@ -7,7 +7,6 @@ import com.example.domain.KindOfMessage
 import com.example.domain.interfaces.EmailValidator
 import com.example.domain.repository.AuthRepository
 import com.example.model.state.isSuccess
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,11 +14,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@HiltViewModel
 class ForgetPasswordViewModel
-    @Inject
     constructor(
         private val authRepository: AuthRepository,
         @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,

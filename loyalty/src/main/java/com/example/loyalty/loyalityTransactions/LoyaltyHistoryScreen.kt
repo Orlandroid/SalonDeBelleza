@@ -1,5 +1,7 @@
 package com.example.loyalty.loyalityTransactions
 
+import org.koin.androidx.compose.koinViewModel
+
 import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -35,7 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.core.ui.base.BaseComposeScreen
@@ -51,7 +53,7 @@ import java.util.Locale
 @Composable
 fun LoyaltyHistoryScreen(
     navController: NavHostController,
-    viewModel: LoyaltyHistoryViewModel = hiltViewModel()
+    viewModel: LoyaltyHistoryViewModel = koinViewModel()
 ) {
     val uiState by viewModel.state.collectAsStateWithLifecycle()
 

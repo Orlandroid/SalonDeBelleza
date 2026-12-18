@@ -9,10 +9,8 @@ import com.example.model.state.getErrorMessage
 import com.example.model.state.isError
 import com.example.model.state.isSuccess
 import com.example.model.state.models.UserRole
-import javax.inject.Inject
 
 class LoginUseCase
-    @Inject
     constructor(
         private val authRepository: AuthRepository,
         private val userPreferences: UserPreferences,

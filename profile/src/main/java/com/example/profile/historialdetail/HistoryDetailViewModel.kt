@@ -6,9 +6,6 @@ import com.example.core.ui.base.BaseScreenState
 import com.example.domain.entities.local.AppointmentObject
 import com.example.domain.repository.AppointmentsRepository
 import com.example.model.state.ApiResult
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedInject
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
@@ -20,12 +17,10 @@ data class HistoryDetailUiState(
     val appointment: AppointmentObject? = null
 )
 
-@HiltViewModel(assistedFactory = HistoryDetailViewModelFactory::class)
 class HistoryDetailViewModel
-    @AssistedInject
     constructor(
         private val appointmentsRepository: AppointmentsRepository,
-        @Assisted private val appointmentId: String
+        private val appointmentId: String
     ) : ViewModel() {
         private val _uiState: MutableStateFlow<BaseScreenState<HistoryDetailUiState>> =
             MutableStateFlow(BaseScreenState.OnLoading)

@@ -14,7 +14,6 @@ import com.example.model.state.ApiResult
 import com.example.model.state.getErrorMessage
 import com.example.model.state.getResultOrNull
 import com.example.model.state.isSuccess
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.channels.Channel
@@ -25,7 +24,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 sealed class ScheduleAppointmentEffects {
     object NavigateToAppointComplete : ScheduleAppointmentEffects()
@@ -63,9 +61,7 @@ data class ScheduleAppointmentState(
     val validatingPromo: Boolean = false
 )
 
-@HiltViewModel
 class ConfirmScheduleViewModel
-    @Inject
     constructor(
         @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
         private val saveAppointmentUseCase: SaveAppointmentUseCase,

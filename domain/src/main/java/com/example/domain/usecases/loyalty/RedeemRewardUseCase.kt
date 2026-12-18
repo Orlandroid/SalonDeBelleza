@@ -10,10 +10,8 @@ import com.example.model.state.getContent
 import com.example.model.state.getErrorMessage
 import com.example.model.state.isError
 import java.util.UUID
-import javax.inject.Inject
 
 class RedeemRewardUseCase
-    @Inject
     constructor(
         private val repository: LoyaltyRepository
     ) {

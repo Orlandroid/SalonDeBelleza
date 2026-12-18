@@ -21,10 +21,8 @@ import com.example.model.state.isError
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.ktx.getValue
 import kotlinx.coroutines.tasks.await
-import javax.inject.Inject
 
 class AppointmentsRepositoryImpl
-    @Inject
     constructor(
         @param:AppointmentsRef private val databaseReference: DatabaseReference,
         @param:MasterScheduleRef private val masterScheduleRef: DatabaseReference,

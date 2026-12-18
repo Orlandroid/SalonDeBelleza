@@ -12,7 +12,6 @@ import com.example.domain.entities.remote.migration.Staff
 import com.example.domain.repository.AppointmentsRepository
 import com.example.domain.usecases.GetAvailableSlotsUseCase
 import com.example.model.state.ApiResult
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -21,7 +20,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class ScheduleScreenUiState(
     val selectedService: Service? = null,
@@ -54,9 +52,7 @@ sealed class ScheduleScreenEffects {
     object NavigateToConfirmationScreen : ScheduleScreenEffects()
 }
 
-@HiltViewModel
 class ScheduleScreenViewmodel
-    @Inject
     constructor(
         private val appointmentSession: AppointmentSession,
         private val appointmentsRepository: AppointmentsRepository,

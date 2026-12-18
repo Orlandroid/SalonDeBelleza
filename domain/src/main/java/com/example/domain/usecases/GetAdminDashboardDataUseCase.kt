@@ -11,7 +11,6 @@ import com.example.model.state.isSuccess
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
 
 data class AdminDashboardData(
     val metrics: AdminMetrics,
@@ -19,7 +18,6 @@ data class AdminDashboardData(
 )
 
 class GetAdminDashboardDataUseCase
-    @Inject
     constructor(
         private val adminRepository: AdminRepository
     ) {

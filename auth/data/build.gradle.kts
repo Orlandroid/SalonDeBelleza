@@ -41,7 +41,4 @@ dependencies {
     androidTestImplementation(libs.espressoCore)
     androidTestImplementation(libs.testJunit)
     implementation(libs.bundles.firebase)
-    implementation(libs.bundles.daggerHilt)
-    ksp(libs.hiltAndroidCompiler)
-    ksp(libs.androidxHiltCompiler)
-}
+            }

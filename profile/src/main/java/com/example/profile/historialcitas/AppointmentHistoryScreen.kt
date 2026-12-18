@@ -1,4 +1,5 @@
 package com.example.profile.historialcitas
+import org.koin.androidx.compose.koinViewModel
 
 import android.annotation.SuppressLint
 import androidx.annotation.RawRes
@@ -45,7 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.airbnb.lottie.compose.LottieAnimation
@@ -72,7 +73,7 @@ import kotlinx.coroutines.flow.collectLatest
 @Composable
 fun AppointmentHistoryScreen(
     navController: NavHostController,
-    viewModel: AppointmentHistoryViewModel = hiltViewModel()
+    viewModel: AppointmentHistoryViewModel = koinViewModel()
 ) {
     val uiState = viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) {

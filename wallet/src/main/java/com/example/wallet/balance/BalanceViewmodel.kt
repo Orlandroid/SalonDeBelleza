@@ -8,13 +8,11 @@ import com.example.model.state.getContent
 import com.example.model.state.getErrorMessage
 import com.example.model.state.isSuccess
 import com.example.model.state.models.Currency
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import javax.inject.Inject
 
 data class BalanceUiState(
     val userName: String = "",
@@ -25,9 +23,7 @@ data class BalanceUiState(
     val initialsFrom: String? = null
 )
 
-@HiltViewModel
 class BalanceViewmodel
-    @Inject
     constructor(
         private val getBalanceUseCase: GetBalanceUseCase
     ) : ViewModel() {

@@ -11,10 +11,8 @@ import com.google.firebase.database.ktx.getValue
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.tasks.await
-import javax.inject.Inject
 
 class WalletRepositoryImplement
-    @Inject
     constructor(
         @param:WalletReference private val databaseReference: DatabaseReference,
         private val firebaseAuth: FirebaseAuth
