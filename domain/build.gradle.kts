@@ -50,7 +50,6 @@ dependencies {
     implementation(libs.androidCoreKtx)
     implementation(libs.appcompat)
     implementation(libs.material)
-    implementation(libs.gson)
     implementation("androidx.navigation:navigation-common-ktx:2.9.8")
     testImplementation(libs.junit4)
     androidTestImplementation(libs.testJunit)

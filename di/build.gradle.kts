@@ -40,6 +40,5 @@ dependencies {
     implementation(libs.bundles.daggerHilt)
     ksp(libs.hiltAndroidCompiler)
     ksp(libs.androidxHiltCompiler)
-    implementation(libs.bundles.retrofit)
     implementation(libs.androidxWorkRuntimeKtx)
 }

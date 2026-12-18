@@ -1,122 +1,130 @@
 package com.example.data.remote.model
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class DummyUsersResponseDto(
-    @SerializedName("limit")
+    @SerialName("limit")
     val limit: Int = 0,
-    @SerializedName("skip")
+    @SerialName("skip")
     val skip: Int = 0,
-    @SerializedName("total")
+    @SerialName("total")
     val total: Int = 0,
-    @SerializedName("users")
+    @SerialName("users")
     val users: List<UserDto> = emptyList()
 )
 
+@Serializable
 data class AddressDto(
-    @SerializedName("address")
+    @SerialName("address")
     val address: String = "",
-    @SerializedName("city")
+    @SerialName("city")
     val city: String = "",
-    @SerializedName("coordinates")
+    @SerialName("coordinates")
     val coordinates: CoordinatesDto = CoordinatesDto(),
-    @SerializedName("postalCode")
+    @SerialName("postalCode")
     val postalCode: String = "",
-    @SerializedName("state")
+    @SerialName("state")
     val state: String = ""
 )
 
+@Serializable
 data class BankDto(
-    @SerializedName("cardExpire")
+    @SerialName("cardExpire")
     val cardExpire: String = "",
-    @SerializedName("cardNumber")
+    @SerialName("cardNumber")
     val cardNumber: String = "",
-    @SerializedName("cardType")
+    @SerialName("cardType")
     val cardType: String = "",
-    @SerializedName("currency")
+    @SerialName("currency")
     val currency: String = "",
-    @SerializedName("iban")
+    @SerialName("iban")
     val iban: String = ""
 )
 
+@Serializable
 data class HairDto(
-    @SerializedName("color")
+    @SerialName("color")
     val color: String = "",
-    @SerializedName("type")
+    @SerialName("type")
     val type: String = ""
 )
 
+@Serializable
 data class UserDto(
-    @SerializedName("address")
+    @SerialName("address")
     val address: AddressDto = AddressDto(),
-    @SerializedName("age")
+    @SerialName("age")
     val age: Int = 0,
-    @SerializedName("bank")
+    @SerialName("bank")
     val bank: BankDto = BankDto(),
-    @SerializedName("birthDate")
+    @SerialName("birthDate")
     val birthDate: String = "",
-    @SerializedName("bloodGroup")
+    @SerialName("bloodGroup")
     val bloodGroup: String = "",
-    @SerializedName("company")
+    @SerialName("company")
     val company: CompanyDto = CompanyDto(),
-    @SerializedName("domain")
+    @SerialName("domain")
     val domain: String = "",
-    @SerializedName("ein")
+    @SerialName("ein")
     val ein: String = "",
-    @SerializedName("email")
+    @SerialName("email")
     val email: String = "",
-    @SerializedName("eyeColor")
+    @SerialName("eyeColor")
     val eyeColor: String = "",
-    @SerializedName("firstName")
+    @SerialName("firstName")
     val firstName: String = "",
-    @SerializedName("gender")
+    @SerialName("gender")
     val gender: String = "",
-    @SerializedName("hair")
+    @SerialName("hair")
     val hair: HairDto = HairDto(),
-    @SerializedName("height")
+    @SerialName("height")
     val height: String = "",
-    @SerializedName("id")
+    @SerialName("id")
     val id: Int = 0,
-    @SerializedName("image")
+    @SerialName("image")
     val image: String = "",
-    @SerializedName("ip")
+    @SerialName("ip")
     val ip: String = "",
-    @SerializedName("lastName")
+    @SerialName("lastName")
     val lastName: String = "",
-    @SerializedName("macAddress")
+    @SerialName("macAddress")
     val macAddress: String = "",
-    @SerializedName("maidenName")
+    @SerialName("maidenName")
     val maidenName: String = "",
-    @SerializedName("password")
+    @SerialName("password")
     val password: String = "",
-    @SerializedName("phone")
+    @SerialName("phone")
     val phone: String = "",
-    @SerializedName("ssn")
+    @SerialName("ssn")
     val ssn: String = "",
-    @SerializedName("university")
+    @SerialName("university")
     val university: String = "",
-    @SerializedName("userAgent")
+    @SerialName("userAgent")
     val userAgent: String = "",
-    @SerializedName("username")
+    @SerialName("username")
     val username: String = "",
-    @SerializedName("weight")
+    @SerialName("weight")
     val weight: Double = 0.0
 )
 
+@Serializable
 data class CoordinatesDto(
-    @SerializedName("lat")
+    @SerialName("lat")
     val lat: Double = 0.0,
-    @SerializedName("lng")
+    @SerialName("lng")
     val lng: Double = 0.0
 )
 
+@Serializable
 data class CompanyDto(
-    @SerializedName("address")
+    @SerialName("address")
     val address: AddressDto = AddressDto(),
-    @SerializedName("department")
+    @SerialName("department")
     val department: String = "",
-    @SerializedName("name")
+    @SerialName("name")
     val name: String = "",
-    @SerializedName("title")
+    @SerialName("title")
     val title: String = ""
 )

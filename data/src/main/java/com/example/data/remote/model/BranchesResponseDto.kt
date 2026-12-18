@@ -1,71 +1,78 @@
 package com.example.data.remote.model
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class BranchesResponseDto(
-    @SerializedName("sucursales")
+    @SerialName("sucursales")
     val sucursales: List<NegoInfoDto> = emptyList()
 )
 
+@Serializable
 data class NegoInfoDto(
-    @SerializedName("sucursal")
+    @SerialName("sucursal")
     val sucursal: SucursalDto,
-    @SerializedName("staffs")
+    @SerialName("staffs")
     val staffs: List<StaffDto> = emptyList(),
-    @SerializedName("services")
+    @SerialName("services")
     val services: List<ServiceDto> = emptyList()
 )
 
+@Serializable
 data class SucursalDto(
-    @SerializedName("id")
+    @SerialName("id")
     val id: String = "",
-    @SerializedName("lat")
+    @SerialName("lat")
     val lat: String = "",
-    @SerializedName("long")
+    @SerialName("long")
     val long: String = "",
-    @SerializedName("name")
+    @SerialName("name")
     val name: String = "",
-    @SerializedName("schedule")
+    @SerialName("schedule")
     val schedule: ScheduleDto,
-    @SerializedName("isOpen")
+    @SerialName("isOpen")
     val isOpen: Boolean = false
 )
 
+@Serializable
 data class ScheduleDto(
-    @SerializedName("morning_open")
+    @SerialName("morning_open")
     val morningOpen: String = "",
-    @SerializedName("morning_close")
+    @SerialName("morning_close")
     val morningClose: String = "",
-    @SerializedName("afternoon_open")
+    @SerialName("afternoon_open")
     val afternoonOpen: String = "",
-    @SerializedName("afternoon_close")
+    @SerialName("afternoon_close")
     val afternoonClose: String = ""
 )
 
+@Serializable
 data class ServiceDto(
-    @SerializedName("id")
+    @SerialName("id")
     val id: String = "",
-    @SerializedName("name")
+    @SerialName("name")
     val name: String = "",
-    @SerializedName("precio")
+    @SerialName("precio")
     val precio: Int = 0,
-    @SerializedName("durationInMinutes")
+    @SerialName("durationInMinutes")
     val durationInMinutes: Int = 0,
-    @SerializedName("isSelect")
+    @SerialName("isSelect")
     val isSelect: Boolean = false
 )
 
+@Serializable
 data class StaffDto(
-    @SerializedName("initials")
+    @SerialName("initials")
     val initials: String = "",
-    @SerializedName("id")
+    @SerialName("id")
     val id: String = "",
-    @SerializedName("image_url")
+    @SerialName("image_url")
     val imageUrl: String = "",
-    @SerializedName("nombre")
+    @SerialName("nombre")
     val name: String? = null,
-    @SerializedName("sexo")
+    @SerialName("sexo")
     val gender: String = "",
-    @SerializedName("valoracion")
+    @SerialName("valoracion")
     val rating: Int = 0
 )

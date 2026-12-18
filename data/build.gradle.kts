@@ -70,7 +70,6 @@ dependencies {
     testImplementation(libs.appcompat)
     androidTestImplementation(libs.testJunit)
     androidTestImplementation(libs.espressoCore)
-    implementation(libs.bundles.retrofit)
     implementation(libs.bundles.room)
     ksp(libs.roomCompiler)
     implementation(libs.bundles.daggerHilt)

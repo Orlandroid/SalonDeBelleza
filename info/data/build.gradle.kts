@@ -36,7 +36,6 @@ dependencies {
     implementation(libs.androidCoreKtx)
     implementation(libs.appcompat)
     implementation(libs.material)
-    implementation(libs.bundles.retrofit)
     implementation(libs.bundles.ktor)
     implementation(libs.kotlinSerializationJson)
     testImplementation(libs.junit4)

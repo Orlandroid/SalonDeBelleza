@@ -87,8 +87,6 @@ dependencies {
     androidTestImplementation(libs.espressoCore)
     implementation(libs.bundles.room)
     ksp(libs.roomCompiler)
-    implementation(libs.bundles.retrofit)
-    implementation(libs.gson)
     implementation(libs.bundles.daggerHilt)
     ksp(libs.hiltAndroidCompiler)
     ksp(libs.androidxHiltCompiler)
