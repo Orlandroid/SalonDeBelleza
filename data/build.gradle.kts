@@ -73,6 +73,7 @@ dependencies {
     implementation(libs.bundles.room)
     ksp(libs.roomCompiler)
     implementation(libs.bundles.daggerHilt)
+    implementation(libs.bundles.koin)
     ksp(libs.hiltAndroidCompiler)
     ksp(libs.androidxHiltCompiler)
     implementation(platform(libs.firebaseBom))

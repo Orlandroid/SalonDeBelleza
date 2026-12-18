@@ -75,6 +75,7 @@ dependencies {
     implementation(project(":auth"))
     implementation(project(":profile"))
     implementation(project(":info"))
+    implementation(project(":info:data"))
     implementation(project(":wallet"))
     implementation(project(":scheduleappointment"))
     implementation(project(":loyalty"))

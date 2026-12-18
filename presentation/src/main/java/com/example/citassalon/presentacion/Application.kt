@@ -1,6 +1,8 @@
 package com.example.citassalon.presentacion
 
 import android.app.Application
+import com.example.data.di.dataModule
+import com.example.info.data.di.infoDataModule
 import dagger.hilt.android.HiltAndroidApp
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -13,7 +15,7 @@ class Application : Application() {
         startKoin {
             androidLogger()
             androidContext(this@Application)
-            modules()
+            modules(dataModule, infoDataModule)
         }
     }
 }
