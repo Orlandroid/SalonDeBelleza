@@ -1,5 +1,4 @@
 [versions]
-retrofit = "3.0.0"
 room = "2.8.5"
 ktLint = "14.2.0"
 ktor = "3.6.3"
@@ -9,8 +8,6 @@ material = "1.14.0"
 appcompat = "1.8.0"
 coreKtx = "1.19.1"
 
-hilt = "2.60.1"
-androidxHilt = "1.4.0"
 
 glide = "5.0.10"
 
@@ -22,8 +19,6 @@ firebaseBom = "31.2.0"
 firebaseAuth = "21.1.0"
 googlePlayServices = "21.6.0"
 
-gson = "2.15.0"
-okhttpLogging = "5.5.1"
 
 kotlin = "2.4.10"
 workManager = "2.11.2"
@@ -38,7 +33,6 @@ composeMaterial3 = "1.4.0"
 lifecycleViewmodelCompose = "2.11.0"
 constraintlayoutCompose = "1.1.2"
 lottieCompose = "6.7.1"
-hiltNavigationCompose = "1.4.0"
 coilCompose = "2.7.0"
 composeRatingbar = "1.3.12"
 navigationCompose = "2.9.8"
@@ -68,11 +62,6 @@ appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat"
 androidCoreKtx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
 
 
-hiltAndroid = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
-hiltAndroidCompiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
-androidxHiltCompiler = { module = "androidx.hilt:hilt-compiler", version.ref = "androidxHilt" }
-androidxHiltWork = { module = "androidx.hilt:hilt-work", version.ref = "androidxHilt" }
-
 glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
 glideCompiler = { module = "com.github.bumptech.glide:compiler", version.ref = "glide" }
 
@@ -89,14 +78,6 @@ firebaseDatabase = { module = "com.google.firebase:firebase-database-ktx" }
 firebaseStorage = { module = "com.google.firebase:firebase-storage-ktx" }
 
 googlePlayServicesAuth = { module = "com.google.android.gms:play-services-auth", version.ref = "googlePlayServices" }
-
-gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
-
-retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
-retrofitConverterMoshi = { module = "com.squareup.retrofit2:converter-moshi", version.ref = "retrofit" }
-retrofitConverterGson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
-
-okhttpLogging = { module = "com.squareup.okhttp3:logging-interceptor", version.ref = "okhttpLogging" }
 
 roomRuntime = { module = "androidx.room:room-runtime", version.ref = "room" }
 roomKtx = { module = "androidx.room:room-ktx", version.ref = "room" }
@@ -119,7 +100,6 @@ activityCompose = { module = "androidx.activity:activity-compose", version.ref =
 lifecycleViewmodelCompose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycleViewmodelCompose" }
 constraintlayoutCompose = { module = "androidx.constraintlayout:constraintlayout-compose", version.ref = "constraintlayoutCompose" }
 lottieCompose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottieCompose" }
-hiltNavigationCompose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
 coilCompose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompose" }
 composeRatingbar = { module = "com.github.a914-gowtham:compose-ratingbar", version.ref = "composeRatingbar" }
 navigationCompose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
@@ -142,9 +122,7 @@ koinAndroidxCompose = { module = "io.insert-koin:koin-androidx-compose", version
 [bundles]
 room = ["roomRuntime", "roomKtx"]
 koin = ["koinCore", "koinAndroid", "koinAndroidxCompose"]
-retrofit = ["retrofit", "retrofitConverterMoshi", "retrofitConverterGson", "okhttpLogging"]
 ktor = ["ktorClientCore", "ktorClientCio", "ktorClientContentNegotiation", "ktorSerializationKotlinxJson", "ktorClientLogging"]
-daggerHilt = ["hiltAndroid", "androidxHiltWork"]
 firebase = ["firebaseAuth", "firebaseAuthV", "firebaseAnalytics", "firebaseDatabase", "firebaseStorage", "googlePlayServicesAuth"]
 composeMaterial = ["composeMaterial", "composeMaterialIconsExtended", "composeMaterial3"]
 composeUi = ["composeUi", "composeUiTooling", "composeUiToolingPreview"]

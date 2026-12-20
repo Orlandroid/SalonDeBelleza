@@ -8,6 +8,8 @@ import com.example.auth.splashscreen.SplashScreenViewModel
 import com.example.branches.branches.BranchViewModel
 import com.example.citassalon.presentacion.MainViewModel
 import com.example.citassalon.presentacion.main.NetworkMonitor
+import com.example.citassalon.presentacion.worker.ReminderManagerImpl
+import com.example.domain.repository.ReminderManager
 import com.example.info.cart.CartViewModel
 import com.example.info.oursttaf.OurStaffViewModel
 import com.example.info.products.categories.CategoriesViewModel
@@ -29,12 +31,14 @@ import com.example.scheduleappointment.service.ServiceViewModel
 import com.example.wallet.balance.BalanceViewmodel
 import com.example.wallet.transactions.TransactionViewmodel
 import com.example.wallet.transactionsdetails.TransactionDetailViewmodel
+import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModelOf
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
 val viewModelModule = module {
     singleOf(::NetworkMonitor)
+    single<ReminderManager> { ReminderManagerImpl(androidContext()) }
     viewModelOf(::MainViewModel)
     viewModelOf(::AdminViewModel)
     viewModelOf(::BranchViewModel)
