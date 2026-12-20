@@ -1,6 +1,6 @@
 package com.example.info.cart
 
-import android.content.Context
+import com.example.core.util.StringProvider
 import androidx.compose.runtime.Stable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -104,7 +104,7 @@ data class CartUiState(
 
 class CartViewModel(
         @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
-        private val context: Context,
+        private val stringProvider: StringProvider,
         private val repository: BusinessRepository,
         private val checkoutCartUseCase: CheckoutCartUseCase,
         private val getCartInfoUseCase: GetCartInfoUseCase,
@@ -314,7 +314,7 @@ class CartViewModel(
                 _state.update { it.copy(isLoading = true) }
                 val result = repository.deleteAllProducts()
                 if (result.isSuccess()) {
-                    _effects.send(CartEffects.OnProductsDeleted(message = context.getString(R.string.products_deleted)))
+                    _effects.send(CartEffects.OnProductsDeleted(message = stringProvider.getString(R.string.products_deleted)))
                     _state.update {
                         it.copy(
                             isLoading = false,

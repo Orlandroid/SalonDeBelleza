@@ -1,6 +1,6 @@
 package com.example.info.products.products
 
-import android.content.Context
+import com.example.core.util.StringProvider
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.core.ui.base.BaseScreenState
@@ -64,11 +64,10 @@ data class ProductsUiState(
     val products: List<Product>
 )
 
-class ProductsViewModel
-    constructor(
+class ProductsViewModel(
         private val productRepository: ProductsRepository,
         private val categoryRepository: CategoryRepository,
-        private val context: Context,
+        private val stringProvider: StringProvider,
         private val repository: BusinessRepository,
         @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
         private val source: ProductSource,
@@ -151,7 +150,7 @@ class ProductsViewModel
             viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
                 val addProductResponse = repository.addProduct(product = item)
                 if (addProductResponse.isSuccess()) {
-                    _effects.send(ProductScreenEffects.ProductSaved(context.getString(R.string.product_added)))
+                    _effects.send(ProductScreenEffects.ProductSaved(stringProvider.getString(R.string.product_added)))
                 }
             }
         }
@@ -163,7 +162,7 @@ class ProductsViewModel
                     _effects.send(ProductScreenEffects.NoProductsToDelete)
                     return@launch
                 }
-                _effects.send(ProductScreenEffects.ProductsDeletedSuccessfully(context.getString(R.string.products_deleted)))
+                _effects.send(ProductScreenEffects.ProductsDeletedSuccessfully(stringProvider.getString(R.string.products_deleted)))
             }
         }
 
