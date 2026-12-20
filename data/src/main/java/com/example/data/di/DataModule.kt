@@ -11,6 +11,7 @@ import com.example.data.remote.ReviewRepositoryImpl
 import com.example.data.remote.appointments.AppointmentsRepositoryImpl
 import com.example.data.remote.loyalty.LoyaltyRepositoryImpl
 import com.example.data.remote.user.UserRepositoryImpl
+import com.example.domain.UserPreferences
 import com.example.domain.repository.AdminRepository
 import com.example.domain.repository.AppointmentsRepository
 import com.example.domain.repository.AuthRepository
@@ -34,6 +35,7 @@ val dataModule = module {
             "Skeduly"
         ).fallbackToDestructiveMigration().build()
     }
+
     single { get<SkedulyDatabase>().appointmentDao() }
     single { get<SkedulyDatabase>().productDao() }
     single { get<SkedulyDatabase>().categoryDao() }

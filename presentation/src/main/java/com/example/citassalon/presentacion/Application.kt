@@ -2,7 +2,9 @@ package com.example.citassalon.presentacion
 
 import android.app.Application
 import com.example.citassalon.presentacion.di.viewModelModule
+import com.example.data.auth.authDataModule
 import com.example.data.di.dataModule
+import com.example.data.di.walletDataModule
 import com.example.di.coroutineModule
 import com.example.domain.di.authDomainModule
 import com.example.domain.di.domainModule
@@ -24,6 +26,8 @@ class Application : Application() {
                 coroutineModule,
                 dataModule,
                 infoDataModule,
+                authDataModule,
+                walletDataModule,
                 domainModule,
                 authDomainModule,
                 infoDomainModule,

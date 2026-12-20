@@ -11,7 +11,7 @@ import kotlinx.coroutines.tasks.await
 
 class TransactionRepositoryImp
     constructor(
-        @param:TransactionReference private val databaseReference: DatabaseReference,
+        private val databaseReference: DatabaseReference,
         private val firebaseAuth: FirebaseAuth
     ) : TransactionRepository {
         override suspend fun createTransaction(transaction: Transaction): ApiResult<Unit> {

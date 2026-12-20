@@ -42,4 +42,5 @@ dependencies {
     androidTestImplementation(libs.espressoCore)
     androidTestImplementation(libs.testJunit)
     implementation(libs.bundles.firebase)
+    implementation(libs.bundles.koin)
 }

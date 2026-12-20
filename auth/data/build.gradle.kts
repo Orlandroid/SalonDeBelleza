@@ -38,6 +38,7 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.material)
     testImplementation(libs.junit4)
+    implementation(libs.bundles.koin)
     androidTestImplementation(libs.espressoCore)
     androidTestImplementation(libs.testJunit)
     implementation(libs.bundles.firebase)

@@ -14,7 +14,7 @@ import kotlinx.coroutines.tasks.await
 
 class WalletRepositoryImplement
     constructor(
-        @param:WalletReference private val databaseReference: DatabaseReference,
+        private val databaseReference: DatabaseReference,
         private val firebaseAuth: FirebaseAuth
     ) : WalletRepository {
         override suspend fun getWallet(): ApiResult<Wallet> {
