@@ -11,6 +11,7 @@ import com.example.data.remote.ReviewRepositoryImpl
 import com.example.data.remote.appointments.AppointmentsRepositoryImpl
 import com.example.data.remote.loyalty.LoyaltyRepositoryImpl
 import com.example.data.remote.user.UserRepositoryImpl
+import com.example.data.timeprovider.DefaultTimeProvider
 import com.example.domain.UserPreferences
 import com.example.domain.repository.AdminRepository
 import com.example.domain.repository.AppointmentsRepository
@@ -18,6 +19,7 @@ import com.example.domain.repository.AuthRepository
 import com.example.domain.repository.LoyaltyRepository
 import com.example.domain.repository.ReviewRepository
 import com.example.domain.repository.UserRepository
+import com.example.domain.timeprovider.TimeProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.storage.FirebaseStorage
@@ -25,6 +27,7 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val dataModule = module {
+    single<TimeProvider> { DefaultTimeProvider() }
     single { KtorClientProvider.client }
     single<WebServices> { KtorWebServices(get()) }
 

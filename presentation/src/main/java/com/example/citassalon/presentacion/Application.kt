@@ -2,6 +2,7 @@ package com.example.citassalon.presentacion
 
 import android.app.Application
 import com.example.citassalon.presentacion.di.viewModelModule
+import com.example.core.di.coreModule
 import com.example.data.auth.authDataModule
 import com.example.data.di.dataModule
 import com.example.data.di.walletDataModule
@@ -24,6 +25,7 @@ class Application : Application() {
             androidContext(this@Application)
             modules(
                 coroutineModule,
+                coreModule,
                 dataModule,
                 infoDataModule,
                 authDataModule,
