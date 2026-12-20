@@ -9,7 +9,7 @@ import com.example.model.state.isError
 import com.example.model.state.models.AppointmentStatus
 import com.google.firebase.auth.FirebaseAuth
 
-class CompleteAppointmentUseCase constructor(
+class CompleteAppointmentUseCase(
     private val appointmentsRepository: AppointmentsRepository,
     private val earnPointsUseCase: EarnPointsUseCase,
     private val firebaseAuth: FirebaseAuth
@@ -29,7 +29,8 @@ class CompleteAppointmentUseCase constructor(
             appointmentsRepository.updateAppointment(appointmentId, updatedAppointment)
         if (updateResult.isError()) return ApiResult.Error("Unable to update the Appointment")
 
-        val userId = firebaseAuth.uid ?: return ApiResult.Error("User not authenticated")
+        val userId = firebaseAuth.uid ?: firebaseAuth.currentUser?.uid
+        ?: return ApiResult.Error("User not authenticated")
         val points = appointment.total.filter { it.isDigit() }.toIntOrNull() ?: 0
 
         if (points > 0) {

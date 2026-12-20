@@ -20,30 +20,29 @@ data class LoyaltyHistoryUiState(
     val error: String? = null
 )
 
-class LoyaltyHistoryViewModel
-    constructor(
-        private val repository: LoyaltyRepository,
-        private val auth: FirebaseAuth
-    ) : ViewModel() {
-        private val _state = MutableStateFlow(LoyaltyHistoryUiState())
-        val state: StateFlow<LoyaltyHistoryUiState> = _state.asStateFlow()
+class LoyaltyHistoryViewModel(
+    private val repository: LoyaltyRepository,
+    private val auth: FirebaseAuth
+) : ViewModel() {
+    private val _state = MutableStateFlow(LoyaltyHistoryUiState())
+    val state: StateFlow<LoyaltyHistoryUiState> = _state.asStateFlow()
 
-        init {
-            fetchHistory()
-        }
-
-        private fun fetchHistory() =
-            viewModelScope.launch {
-                val userId = auth.uid ?: return@launch
-                _state.update { it.copy(isLoading = true) }
-
-                val result = repository.getLoyaltyTransactions(userId = userId)
-
-                if (result is ApiResult.Success) {
-                    val sortedList = result.result.sortedByDescending { it.createdAt }
-                    _state.update { it.copy(transactions = sortedList, isLoading = false) }
-                } else {
-                    _state.update { it.copy(isLoading = false, error = "Error loading history") }
-                }
-            }
+    init {
+        fetchHistory()
     }
+
+    private fun fetchHistory() =
+        viewModelScope.launch {
+            val userId = auth.uid ?: auth.currentUser?.uid ?: return@launch
+            _state.update { it.copy(isLoading = true) }
+
+            val result = repository.getLoyaltyTransactions(userId = userId)
+
+            if (result is ApiResult.Success) {
+                val sortedList = result.result.sortedByDescending { it.createdAt }
+                _state.update { it.copy(transactions = sortedList, isLoading = false) }
+            } else {
+                _state.update { it.copy(isLoading = false, error = "Error loading history") }
+            }
+        }
+}

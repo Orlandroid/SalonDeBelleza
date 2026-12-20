@@ -12,7 +12,8 @@ class SaveUserInformationUseCase
         private val firebaseAuth: FirebaseAuth
     ) {
         suspend operator fun invoke(user: User): ApiResult<Unit> {
-            val userUid = user.uid.ifEmpty { firebaseAuth.uid.orEmpty() }
+            val resolvedUid = firebaseAuth.uid ?: firebaseAuth.currentUser?.uid.orEmpty()
+            val userUid = user.uid.ifEmpty { resolvedUid }
 
             if (userUid.isEmpty()) {
                 return ApiResult.Error("User UID is missing")

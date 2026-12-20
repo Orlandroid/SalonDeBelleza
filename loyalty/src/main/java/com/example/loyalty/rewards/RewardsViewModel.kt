@@ -42,65 +42,65 @@ sealed class RewardsEffects {
 }
 
 class RewardsViewModel
-    constructor(
-        private val redeemRewardUseCase: RedeemRewardUseCase,
-        private val loyaltyRepository: LoyaltyRepository,
-        val auth: FirebaseAuth
-    ) : ViewModel() {
-        private val userId = auth.uid ?: ""
+constructor(
+    private val redeemRewardUseCase: RedeemRewardUseCase,
+    private val loyaltyRepository: LoyaltyRepository,
+    val auth: FirebaseAuth
+) : ViewModel() {
+    private val userId = auth.uid ?: auth.currentUser?.uid ?: ""
 
-        private val _state = MutableStateFlow(RewardsUiState())
-        val state: StateFlow<RewardsUiState> = _state.asStateFlow()
+    private val _state = MutableStateFlow(RewardsUiState())
+    val state: StateFlow<RewardsUiState> = _state.asStateFlow()
 
-        private val _effects = Channel<RewardsEffects>()
-        val effects = _effects.receiveAsFlow()
+    private val _effects = Channel<RewardsEffects>()
+    val effects = _effects.receiveAsFlow()
 
-        init {
-            onEvents(RewardsEvents.OnLoadData)
-            observeLoyalty()
-        }
-
-        fun onEvents(event: RewardsEvents) {
-            when (event) {
-                is RewardsEvents.OnLoadData -> loadInitialData()
-                is RewardsEvents.OnRedeemReward -> redeemReward(event.reward)
-            }
-        }
-
-        private fun observeLoyalty() =
-            viewModelScope.launch {
-                loyaltyRepository.observeLoyalty(userId).collect { loyalty ->
-                    _state.update { it.copy(userBalance = loyalty?.balance ?: 0) }
-                }
-            }
-
-        private fun loadInitialData() =
-            viewModelScope.launch {
-                _state.update { it.copy(isLoading = true) }
-
-                val result = loyaltyRepository.getRewards()
-
-                if (result is ApiResult.Success) {
-                    _state.update { it.copy(rewards = result.result, isLoading = false) }
-                } else {
-                    _state.update { it.copy(isLoading = false, error = "Error loading rewards") }
-                }
-            }
-
-        private fun redeemReward(reward: Reward) =
-            viewModelScope.launch {
-                _state.update { it.copy(isLoading = true) }
-
-                val result = redeemRewardUseCase(userId, reward)
-
-                _state.update { it.copy(isLoading = false) }
-
-                if (result is ApiResult.Success) {
-                    val promo = result.result
-                    _effects.send(RewardsEffects.ShowSuccess(promo.code, promo.discountPercentage))
-                } else {
-                    val errorMsg = (result as? ApiResult.Error)?.error ?: "Error redeeming reward"
-                    _effects.send(RewardsEffects.ShowError(errorMsg))
-                }
-            }
+    init {
+        onEvents(RewardsEvents.OnLoadData)
+        observeLoyalty()
     }
+
+    fun onEvents(event: RewardsEvents) {
+        when (event) {
+            is RewardsEvents.OnLoadData -> loadInitialData()
+            is RewardsEvents.OnRedeemReward -> redeemReward(event.reward)
+        }
+    }
+
+    private fun observeLoyalty() =
+        viewModelScope.launch {
+            loyaltyRepository.observeLoyalty(userId).collect { loyalty ->
+                _state.update { it.copy(userBalance = loyalty?.balance ?: 0) }
+            }
+        }
+
+    private fun loadInitialData() =
+        viewModelScope.launch {
+            _state.update { it.copy(isLoading = true) }
+
+            val result = loyaltyRepository.getRewards()
+
+            if (result is ApiResult.Success) {
+                _state.update { it.copy(rewards = result.result, isLoading = false) }
+            } else {
+                _state.update { it.copy(isLoading = false, error = "Error loading rewards") }
+            }
+        }
+
+    private fun redeemReward(reward: Reward) =
+        viewModelScope.launch {
+            _state.update { it.copy(isLoading = true) }
+
+            val result = redeemRewardUseCase(userId, reward)
+
+            _state.update { it.copy(isLoading = false) }
+
+            if (result is ApiResult.Success) {
+                val promo = result.result
+                _effects.send(RewardsEffects.ShowSuccess(promo.code, promo.discountPercentage))
+            } else {
+                val errorMsg = (result as? ApiResult.Error)?.error ?: "Error redeeming reward"
+                _effects.send(RewardsEffects.ShowError(errorMsg))
+            }
+        }
+}
