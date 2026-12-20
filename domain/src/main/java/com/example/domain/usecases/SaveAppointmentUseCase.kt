@@ -13,8 +13,7 @@ import com.example.model.state.isSuccess
 import com.example.model.state.models.TransactionType
 import java.util.UUID
 
-class SaveAppointmentUseCase
-    constructor(
+class SaveAppointmentUseCase(
         private val appointmentsRepository: AppointmentsRepository,
         private val purchaseProductsUseCase: PurchaseProductsUseCase,
         private val reminderManager: ReminderManager,

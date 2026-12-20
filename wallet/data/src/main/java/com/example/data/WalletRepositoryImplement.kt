@@ -1,6 +1,5 @@
 package com.example.data
 
-import com.example.data.di.WalletReference
 import com.example.domain.repository.WalletRepository
 import com.example.domain.wallet.Wallet
 import com.example.model.state.ApiResult
@@ -12,8 +11,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.tasks.await
 
-class WalletRepositoryImplement
-    constructor(
+class WalletRepositoryImplement(
         private val databaseReference: DatabaseReference,
         private val firebaseAuth: FirebaseAuth
     ) : WalletRepository {

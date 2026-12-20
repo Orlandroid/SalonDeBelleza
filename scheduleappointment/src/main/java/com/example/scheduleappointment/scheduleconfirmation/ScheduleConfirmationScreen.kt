@@ -1,11 +1,11 @@
 package com.example.scheduleappointment.scheduleconfirmation
-import org.koin.androidx.compose.koinViewModel
 
 import android.content.res.Configuration
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -27,10 +27,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -42,7 +45,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.example.core.ui.base.BaseComposeScreen
@@ -53,6 +55,7 @@ import com.example.domain.loyalty.PromotionCode
 import com.example.model.state.models.Currency
 import com.example.scheduleappointment.R
 import kotlinx.coroutines.flow.collectLatest
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun ScheduleConfirmationScreen(
@@ -88,6 +91,17 @@ private fun ScheduleConfirmationScreenContent(
     uiState: ScheduleAppointmentState,
     event: (ScheduleAppointmentEvents) -> Unit
 ) {
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(uiState.error) {
+        uiState.error?.let { errorMessage ->
+            if (errorMessage.isNotBlank()) {
+                snackbarHostState.showSnackbar(errorMessage)
+                event(ScheduleAppointmentEvents.OnClearError)
+            }
+        }
+    }
+
     if (uiState.showConfirmationDialog) {
         ConfirmAppointmentDialog(
             branchName = uiState.branchName.orEmpty(),
@@ -100,94 +114,103 @@ private fun ScheduleConfirmationScreenContent(
         )
     }
 
-    Column(
-        modifier =
-            modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Top
+    Box(
+        modifier = modifier.fillMaxSize()
     ) {
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Text(
-            text = stringResource(id = R.string.confirmacionDeCita),
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-            shape = RoundedCornerShape(20.dp)
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Top
         ) {
-            Column(modifier = Modifier.padding(vertical = 8.dp)) {
-                DetailRow(
-                    label = stringResource(id = R.string.sucursal_label),
-                    value = uiState.branchName.orEmpty(),
-                    iconImage = R.drawable.place_24p_negro
-                )
-                DetailRow(
-                    label = stringResource(id = R.string.especialista_label),
-                    value = uiState.staffName.orEmpty(),
-                    iconImage = R.drawable.face_unlock_24px
-                )
-                DetailRow(
-                    label = stringResource(id = R.string.servicio_label),
-                    value = uiState.serviceName,
-                    iconImage = R.drawable.stars_24px
-                )
-                DetailRow(
-                    label = stringResource(id = R.string.fecha_label),
-                    value = uiState.date,
-                    iconImage = R.drawable.insert_invitation_24px
-                )
-                DetailRow(
-                    label = stringResource(id = R.string.hora_label),
-                    value = uiState.time,
-                    iconImage = R.drawable.watch_later_24px,
-                    showDivider = false
-                )
+            Spacer(modifier = Modifier.height(24.dp))
 
-                HorizontalDivider(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
-                )
+            Text(
+                text = stringResource(id = R.string.confirmacionDeCita),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onBackground
+            )
 
-                PromoCodeSection(
-                    promoCode = uiState.promoCode,
-                    isApplied = uiState.isPromoApplied,
-                    error = uiState.promoError,
-                    isLoading = uiState.validatingPromo,
-                    onCodeChange = { event(ScheduleAppointmentEvents.OnPromoCodeChanged(it)) },
-                    onApply = { event(ScheduleAppointmentEvents.OnApplyPromoCode) }
-                )
+            Spacer(modifier = Modifier.height(24.dp))
 
-                HorizontalDivider(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
-                )
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                shape = RoundedCornerShape(20.dp)
+            ) {
+                Column(modifier = Modifier.padding(vertical = 8.dp)) {
+                    DetailRow(
+                        label = stringResource(id = R.string.sucursal_label),
+                        value = uiState.branchName.orEmpty(),
+                        iconImage = R.drawable.place_24p_negro
+                    )
+                    DetailRow(
+                        label = stringResource(id = R.string.especialista_label),
+                        value = uiState.staffName.orEmpty(),
+                        iconImage = R.drawable.face_unlock_24px
+                    )
+                    DetailRow(
+                        label = stringResource(id = R.string.servicio_label),
+                        value = uiState.serviceName,
+                        iconImage = R.drawable.stars_24px
+                    )
+                    DetailRow(
+                        label = stringResource(id = R.string.fecha_label),
+                        value = uiState.date,
+                        iconImage = R.drawable.insert_invitation_24px
+                    )
+                    DetailRow(
+                        label = stringResource(id = R.string.hora_label),
+                        value = uiState.time,
+                        iconImage = R.drawable.watch_later_24px,
+                        showDivider = false
+                    )
 
-                val originalPrice = uiState.servicePrice.toDoubleOrNull() ?: 0.0
-                PriceSummary(
-                    originalPrice = originalPrice,
-                    appliedPromo = uiState.appliedPromo
-                )
+                    HorizontalDivider(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
+                    )
+
+                    PromoCodeSection(
+                        promoCode = uiState.promoCode,
+                        isApplied = uiState.isPromoApplied,
+                        error = uiState.promoError,
+                        isLoading = uiState.validatingPromo,
+                        onCodeChange = { event(ScheduleAppointmentEvents.OnPromoCodeChanged(it)) },
+                        onApply = { event(ScheduleAppointmentEvents.OnApplyPromoCode) }
+                    )
+
+                    HorizontalDivider(
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
+                    )
+
+                    val originalPrice = uiState.servicePrice.toDoubleOrNull() ?: 0.0
+                    PriceSummary(
+                        originalPrice = originalPrice,
+                        appliedPromo = uiState.appliedPromo
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            ConfirmButton(
+                modifier = Modifier.padding(bottom = 24.dp)
+            ) {
+                event(ScheduleAppointmentEvents.OnSaveAppointment)
             }
         }
 
-        Spacer(modifier = Modifier.height(32.dp))
-
-        ConfirmButton(
-            modifier = Modifier.padding(bottom = 24.dp)
-        ) {
-            event(ScheduleAppointmentEvents.OnSaveAppointment)
-        }
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier.align(Alignment.BottomCenter)
+        )
     }
 }
 
