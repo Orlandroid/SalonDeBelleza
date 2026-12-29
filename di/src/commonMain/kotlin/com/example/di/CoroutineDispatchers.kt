@@ -2,17 +2,16 @@ package com.example.di
 
 import kotlinx.coroutines.CoroutineDispatcher
 
-class CoroutineDispatchers
-    constructor(
-        @param:DefaultDispatcher
-        val default: CoroutineDispatcher,
-        @param:MainDispatcher
-        val main: CoroutineDispatcher,
-        @param:IoDispatcher
-        val io: CoroutineDispatcher,
-        @param:MainImmediateDispatcher
-        val immediate: CoroutineDispatcher
-    )
+class CoroutineDispatchers(
+    @param:DefaultDispatcher
+    val default: CoroutineDispatcher,
+    @param:MainDispatcher
+    val main: CoroutineDispatcher,
+    @param:IoDispatcher
+    val io: CoroutineDispatcher,
+    @param:MainImmediateDispatcher
+    val immediate: CoroutineDispatcher
+)
 
 @Retention(AnnotationRetention.BINARY)
 annotation class DefaultDispatcher
