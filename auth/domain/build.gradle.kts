@@ -1,48 +1,31 @@
-import com.example.androidbase.presentation.ConfigData.MIN_SDK_VERSION
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
-    alias(libs.plugins.android.library)
-    alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlin.multiplatform)
+    id("com.android.kotlin.multiplatform.library")
 }
 
-android {
-    namespace = "com.example.auth.domain"
-    compileSdk {
-        version = release(37)
-    }
-
-    defaultConfig {
-        minSdk = MIN_SDK_VERSION
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlin {
+kotlin {
+    android {
+        namespace = "com.example.auth.domain"
+        compileSdk = 37
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_17)
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
         }
     }
+    iosX64()
+    iosArm64()
+    iosSimulatorArm64()
 
-}
-
-dependencies {
-    implementation(project(":core:model"))
-    implementation(project(":domain"))
-    implementation(project(":di"))
-    implementation(libs.androidCoreKtx)
-    implementation(libs.appcompat)
-    implementation(libs.material)
-    testImplementation(libs.junit4)
-    androidTestImplementation(libs.espressoCore)
-    androidTestImplementation(libs.testJunit)
-    implementation(libs.bundles.koin)
-    implementation(platform(libs.firebaseBom))
-    implementation(libs.bundles.firebase)
-    testImplementation(libs.truth)
-    testImplementation(libs.jetbrains.kotlinx.coroutines.test)
-    testImplementation(libs.mockk)
+    sourceSets {
+        commonMain.dependencies {
+            implementation(project(":core:model"))
+            implementation(project(":domain"))
+            implementation(project(":di"))
+            implementation(libs.koinCore)
+        }
+        androidMain.dependencies {
+            implementation(project.dependencies.platform(libs.firebaseBom))
+            implementation(libs.bundles.firebase)
+            implementation(libs.bundles.koin)
+        }
+    }
 }
