@@ -8,7 +8,8 @@ import com.example.model.state.models.CategorySource
 class CategoryRepositoryImpl(
     private val categoryResolver: CategoryProviderResolver
 ) : CategoryRepository {
-    override suspend fun getCategories(source: CategorySource) = categoryResolver.resolve(source = source).getCategories()
+    override suspend fun getCategories(source: CategorySource) =
+        categoryResolver.resolve(source = source).getCategories()
 
     override suspend fun getProductByCategory(
         source: CategorySource,

@@ -5,13 +5,13 @@ import io.ktor.client.call.body
 import io.ktor.client.request.get
 
 class KtorMyDummyApi
-    constructor(
-        private val client: HttpClient
-    ) : MyDummyApi {
-        private val baseUrl = "https://api.mydummyapi.com/categories/"
+constructor(
+    private val client: HttpClient
+) : MyDummyApi {
+    private val baseUrl = "https://api.mydummyapi.com/categories/"
 
-        override suspend fun getProducts(): List<ProductMyDummyApi> =
-            client
-                .get("$baseUrl/products/")
-                .body()
-    }
+    override suspend fun getProducts(): List<ProductMyDummyApi> =
+        client
+            .get("$baseUrl/products/")
+            .body()
+}

@@ -21,34 +21,34 @@ data class ProductsDetailUiState(
 )
 
 class DetailProductViewModel
-    constructor(
-        private val productsRepository: ProductsRepository,
-        @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
-        private val productId: Int,
-        private val source: ProductSource
-    ) : ViewModel() {
-        private val _state: MutableStateFlow<BaseScreenState<ProductsDetailUiState>> =
-            MutableStateFlow(BaseScreenState.OnLoading)
+constructor(
+    private val productsRepository: ProductsRepository,
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    private val productId: Int,
+    private val source: ProductSource
+) : ViewModel() {
+    private val _state: MutableStateFlow<BaseScreenState<ProductsDetailUiState>> =
+        MutableStateFlow(BaseScreenState.OnLoading)
 
-        val state =
-            _state
-                .onStart {
-                    getSingleProduct(productId)
-                }.stateIn(
-                    scope = viewModelScope,
-                    started = SharingStarted.WhileSubscribed(5000L),
-                    BaseScreenState.OnLoading
-                )
+    val state =
+        _state
+            .onStart {
+                getSingleProduct(productId)
+            }.stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000L),
+                BaseScreenState.OnLoading
+            )
 
-        private val coroutineExceptionHandler =
-            CoroutineExceptionHandler { _, exception ->
-                _state.update { BaseScreenState.OnError(error = exception) }
-            }
+    private val coroutineExceptionHandler =
+        CoroutineExceptionHandler { _, exception ->
+            _state.update { BaseScreenState.OnError(error = exception) }
+        }
 
-        private fun getSingleProduct(id: Int) {
-            viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
-                val product = productsRepository.getSingleProduct(source = source, id = id)
-                _state.update { BaseScreenState.OnContent(content = ProductsDetailUiState(product = product)) }
-            }
+    private fun getSingleProduct(id: Int) {
+        viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
+            val product = productsRepository.getSingleProduct(source = source, id = id)
+            _state.update { BaseScreenState.OnContent(content = ProductsDetailUiState(product = product)) }
         }
     }
+}

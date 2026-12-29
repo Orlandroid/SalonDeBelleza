@@ -14,73 +14,74 @@ import com.example.model.state.isError
 import com.example.model.state.models.TransactionType
 
 class CheckoutCartUseCase
-    constructor(
-        private val userRepository: UserRepository,
-        private val purchaseProductsUseCase: PurchaseProductsUseCase,
-        private val loyaltyRepository: LoyaltyRepository,
-        private val earnPointsUseCase: EarnPointsUseCase
-    ) {
-        suspend operator fun invoke(
-            products: List<Product>,
-            appliedPromo: PromotionCode?
-        ): ApiResult<Unit> {
-            val userId =
-                userRepository.getUser().getResultOrNull()?.uid
-                    ?: return ApiResult.Error("User not authenticated")
+constructor(
+    private val userRepository: UserRepository,
+    private val purchaseProductsUseCase: PurchaseProductsUseCase,
+    private val loyaltyRepository: LoyaltyRepository,
+    private val earnPointsUseCase: EarnPointsUseCase
+) {
+    suspend operator fun invoke(
+        products: List<Product>,
+        appliedPromo: PromotionCode?
+    ): ApiResult<Unit> {
+        val userId =
+            userRepository.getUser().getResultOrNull()?.uid
+                ?: return ApiResult.Error("User not authenticated")
 
-            if (products.isEmpty()) {
-                return ApiResult.Error("Cart is empty")
-            }
+        if (products.isEmpty()) {
+            return ApiResult.Error("Cart is empty")
+        }
 
-            val originalPrice = calculateTotalOfProducts(products)
-            val priceWithDiscount = calculateFinalPriceWithDiscount(originalPrice, appliedPromo)
-            val description = buildDescription(products)
+        val originalPrice = calculateTotalOfProducts(products)
+        val priceWithDiscount = calculateFinalPriceWithDiscount(originalPrice, appliedPromo)
+        val description = buildDescription(products)
 
-            val purchaseResult =
-                purchaseProductsUseCase(
-                    amount = priceWithDiscount,
-                    transactionType = TransactionType.MARKETPLACE_PURCHASE,
-                    description = description
-                )
-
-            if (purchaseResult.isError()) {
-                return ApiResult.Error(purchaseResult.getErrorMessage() ?: "Purchase failed")
-            }
-
-            if (appliedPromo != null) {
-                loyaltyRepository.usePromotionCode(userId = userId, promoId = appliedPromo.id)
-            }
-
-            earnPointsUseCase(
-                userId = userId,
-                pointsEarned = priceWithDiscount.toInt(),
-                sourceId = generateUuid(),
-                description = "Marketplace purchase: $description",
-                type = LoyaltyTransactionType.MARKETPLACE_PURCHASE
+        val purchaseResult =
+            purchaseProductsUseCase(
+                amount = priceWithDiscount,
+                transactionType = TransactionType.MARKETPLACE_PURCHASE,
+                description = description
             )
 
-            return ApiResult.Success(Unit)
+        if (purchaseResult.isError()) {
+            return ApiResult.Error(purchaseResult.getErrorMessage() ?: "Purchase failed")
         }
 
-        private fun calculateTotalOfProducts(products: List<Product>): Long = products.sumOf { it.price * it.quantity }
-
-        private fun calculateFinalPriceWithDiscount(
-            originalPrice: Long,
-            promo: PromotionCode?
-        ): Long {
-            if (promo == null) return originalPrice
-            val discount = originalPrice * (promo.discountPercentage.toDouble() / PERCENTAGE_BASE)
-            return (originalPrice - discount).toLong().coerceAtLeast(0L)
+        if (appliedPromo != null) {
+            loyaltyRepository.usePromotionCode(userId = userId, promoId = appliedPromo.id)
         }
 
-        private fun buildDescription(products: List<Product>): String =
-            when (products.size) {
-                1 -> products.first().title
-                2 -> products.joinToString(" + ") { it.title }
-                else -> "${products.first().title} + ${products.size - 1} more"
-            }
+        earnPointsUseCase(
+            userId = userId,
+            pointsEarned = priceWithDiscount.toInt(),
+            sourceId = generateUuid(),
+            description = "Marketplace purchase: $description",
+            type = LoyaltyTransactionType.MARKETPLACE_PURCHASE
+        )
 
-        private companion object {
-            const val PERCENTAGE_BASE = 100.0
-        }
+        return ApiResult.Success(Unit)
     }
+
+    private fun calculateTotalOfProducts(products: List<Product>): Long =
+        products.sumOf { it.price * it.quantity }
+
+    private fun calculateFinalPriceWithDiscount(
+        originalPrice: Long,
+        promo: PromotionCode?
+    ): Long {
+        if (promo == null) return originalPrice
+        val discount = originalPrice * (promo.discountPercentage.toDouble() / PERCENTAGE_BASE)
+        return (originalPrice - discount).toLong().coerceAtLeast(0L)
+    }
+
+    private fun buildDescription(products: List<Product>): String =
+        when (products.size) {
+            1 -> products.first().title
+            2 -> products.joinToString(" + ") { it.title }
+            else -> "${products.first().title} + ${products.size - 1} more"
+        }
+
+    private companion object {
+        const val PERCENTAGE_BASE = 100.0
+    }
+}

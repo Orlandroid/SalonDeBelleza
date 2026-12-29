@@ -22,32 +22,32 @@ data class OurStaffUiState(
 )
 
 class OurStaffViewModel
-    constructor(
-        private val repository: BusinessRepository,
-        @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher
-    ) : ViewModel() {
-        private val coroutineExceptionHandler =
-            CoroutineExceptionHandler { _, exception ->
-                _state.update { BaseScreenState.OnError(error = exception) }
-            }
+constructor(
+    private val repository: BusinessRepository,
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher
+) : ViewModel() {
+    private val coroutineExceptionHandler =
+        CoroutineExceptionHandler { _, exception ->
+            _state.update { BaseScreenState.OnError(error = exception) }
+        }
 
-        private val _state: MutableStateFlow<BaseScreenState<OurStaffUiState>> =
-            MutableStateFlow(BaseScreenState.OnLoading)
-        val state =
-            _state
-                .onStart {
-                    getStaffsUsers()
-                }.stateIn(
-                    scope = viewModelScope,
-                    started = SharingStarted.WhileSubscribed(5000L),
-                    BaseScreenState.OnLoading
-                )
+    private val _state: MutableStateFlow<BaseScreenState<OurStaffUiState>> =
+        MutableStateFlow(BaseScreenState.OnLoading)
+    val state =
+        _state
+            .onStart {
+                getStaffsUsers()
+            }.stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000L),
+                BaseScreenState.OnLoading
+            )
 
-        private fun getStaffsUsers() =
-            viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
-                val response = repository.getStaffUsers()
-                if (response.isSuccess()) {
-                    _state.update { BaseScreenState.OnContent(content = OurStaffUiState(staffs = response.getContent())) }
-                }
+    private fun getStaffsUsers() =
+        viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
+            val response = repository.getStaffUsers()
+            if (response.isSuccess()) {
+                _state.update { BaseScreenState.OnContent(content = OurStaffUiState(staffs = response.getContent())) }
             }
-    }
+        }
+}

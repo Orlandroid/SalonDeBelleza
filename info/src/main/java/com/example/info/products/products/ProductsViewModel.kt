@@ -65,108 +65,114 @@ data class ProductsUiState(
 )
 
 class ProductsViewModel(
-        private val productRepository: ProductsRepository,
-        private val categoryRepository: CategoryRepository,
-        private val stringProvider: StringProvider,
-        private val repository: BusinessRepository,
-        @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
-        private val source: ProductSource,
-        private val category: String? = null
-    ) : ViewModel() {
-        private val _state: MutableStateFlow<BaseScreenState<ProductsUiState>> =
-            MutableStateFlow(BaseScreenState.OnLoading)
-        val state =
-            _state
-                .onStart {
-                    if (category.isNullOrEmpty()) {
-                        getProducts()
-                    } else {
-                        getProductByCategory()
-                    }
-                }.stateIn(
-                    scope = viewModelScope,
-                    started = SharingStarted.WhileSubscribed(5000L),
-                    BaseScreenState.OnLoading
-                )
-
-        private val _effects = Channel<ProductScreenEffects>()
-        val effects = _effects.receiveAsFlow()
-
-        fun onEvents(event: ProductScreenEvents) {
-            when (event) {
-                is ProductScreenEvents.OnCarClicked -> {
-                    viewModelScope.launch {
-                        sendEffect(ProductScreenEffects.NavigateToCar)
-                    }
+    private val productRepository: ProductsRepository,
+    private val categoryRepository: CategoryRepository,
+    private val stringProvider: StringProvider,
+    private val repository: BusinessRepository,
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    private val source: ProductSource,
+    private val category: String? = null
+) : ViewModel() {
+    private val _state: MutableStateFlow<BaseScreenState<ProductsUiState>> =
+        MutableStateFlow(BaseScreenState.OnLoading)
+    val state =
+        _state
+            .onStart {
+                if (category.isNullOrEmpty()) {
+                    getProducts()
+                } else {
+                    getProductByCategory()
                 }
+            }.stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000L),
+                BaseScreenState.OnLoading
+            )
 
-                is ProductScreenEvents.OnProductClicked -> {
-                    viewModelScope.launch {
-                        sendEffect(
-                            ProductScreenEffects.NavigateToProductDetail(
-                                product = event.product,
-                                source = source
-                            )
+    private val _effects = Channel<ProductScreenEffects>()
+    val effects = _effects.receiveAsFlow()
+
+    fun onEvents(event: ProductScreenEvents) {
+        when (event) {
+            is ProductScreenEvents.OnCarClicked -> {
+                viewModelScope.launch {
+                    sendEffect(ProductScreenEffects.NavigateToCar)
+                }
+            }
+
+            is ProductScreenEvents.OnProductClicked -> {
+                viewModelScope.launch {
+                    sendEffect(
+                        ProductScreenEffects.NavigateToProductDetail(
+                            product = event.product,
+                            source = source
                         )
-                    }
-                }
-
-                is ProductScreenEvents.OnAddProduct -> {
-                    insertProduct(event.product)
-                }
-
-                is ProductScreenEvents.OnDeleteAllTheProducts -> {
-                    deleteAllProducts()
-                }
-            }
-        }
-
-        private val coroutineExceptionHandler =
-            CoroutineExceptionHandler { _, exception ->
-                _state.update { BaseScreenState.OnError(error = exception) }
-            }
-
-        fun getProducts() {
-            viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
-                val response = productRepository.getProducts(source)
-                _state.update { BaseScreenState.OnContent(content = ProductsUiState(response)) }
-            }
-        }
-
-        fun getProductByCategory() {
-            val categorySource = source.toCategorySource() ?: return
-            if (category == null) return
-            viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
-                val response =
-                    categoryRepository.getProductByCategory(
-                        source = categorySource,
-                        category = category
                     )
-                _state.update { BaseScreenState.OnContent(content = ProductsUiState(response)) }
-            }
-        }
-
-        fun insertProduct(item: Product) {
-            viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
-                val addProductResponse = repository.addProduct(product = item)
-                if (addProductResponse.isSuccess()) {
-                    _effects.send(ProductScreenEffects.ProductSaved(stringProvider.getString(R.string.product_added)))
                 }
             }
-        }
 
-        fun deleteAllProducts() {
-            viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
-                val deleteProductsResult = repository.deleteAllProducts()
-                if (deleteProductsResult.isError()) {
-                    _effects.send(ProductScreenEffects.NoProductsToDelete)
-                    return@launch
-                }
-                _effects.send(ProductScreenEffects.ProductsDeletedSuccessfully(stringProvider.getString(R.string.products_deleted)))
+            is ProductScreenEvents.OnAddProduct -> {
+                insertProduct(event.product)
             }
-        }
 
-        private suspend fun sendEffect(effect: ProductScreenEffects) {
-            _effects.send(effect)
+            is ProductScreenEvents.OnDeleteAllTheProducts -> {
+                deleteAllProducts()
+            }
         }
     }
+
+    private val coroutineExceptionHandler =
+        CoroutineExceptionHandler { _, exception ->
+            _state.update { BaseScreenState.OnError(error = exception) }
+        }
+
+    fun getProducts() {
+        viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
+            val response = productRepository.getProducts(source)
+            _state.update { BaseScreenState.OnContent(content = ProductsUiState(response)) }
+        }
+    }
+
+    fun getProductByCategory() {
+        val categorySource = source.toCategorySource() ?: return
+        if (category == null) return
+        viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
+            val response =
+                categoryRepository.getProductByCategory(
+                    source = categorySource,
+                    category = category
+                )
+            _state.update { BaseScreenState.OnContent(content = ProductsUiState(response)) }
+        }
+    }
+
+    fun insertProduct(item: Product) {
+        viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
+            val addProductResponse = repository.addProduct(product = item)
+            if (addProductResponse.isSuccess()) {
+                _effects.send(ProductScreenEffects.ProductSaved(stringProvider.getString(R.string.product_added)))
+            }
+        }
+    }
+
+    fun deleteAllProducts() {
+        viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
+            val deleteProductsResult = repository.deleteAllProducts()
+            if (deleteProductsResult.isError()) {
+                _effects.send(ProductScreenEffects.NoProductsToDelete)
+                return@launch
+            }
+            _effects.send(
+                ProductScreenEffects.ProductsDeletedSuccessfully(
+                    stringProvider.getString(
+                        R.string.products_deleted
+                    )
+                )
+            )
+        }
+    }
+
+    private suspend fun sendEffect(effect: ProductScreenEffects) {
+        _effects.send(effect)
+    }
+}

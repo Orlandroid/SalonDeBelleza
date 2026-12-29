@@ -38,72 +38,72 @@ sealed class CategoriesEffects {
 }
 
 class CategoriesViewModel
-    constructor(
-        private val categoryRepository: CategoryRepository,
-        @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
-        private val source: CategorySource
-    ) : ViewModel() {
-        private val _effects = Channel<CategoriesEffects>()
-        val effects = _effects.receiveAsFlow()
+constructor(
+    private val categoryRepository: CategoryRepository,
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    private val source: CategorySource
+) : ViewModel() {
+    private val _effects = Channel<CategoriesEffects>()
+    val effects = _effects.receiveAsFlow()
 
-        private val _state: MutableStateFlow<BaseScreenState<CategoriesUiState>> =
-            MutableStateFlow(BaseScreenState.OnLoading)
-        val state =
-            _state
-                .onStart {
-                    getCategories(source)
-                }.stateIn(
-                    scope = viewModelScope,
-                    started = SharingStarted.WhileSubscribed(5000L),
-                    BaseScreenState.OnLoading
-                )
+    private val _state: MutableStateFlow<BaseScreenState<CategoriesUiState>> =
+        MutableStateFlow(BaseScreenState.OnLoading)
+    val state =
+        _state
+            .onStart {
+                getCategories(source)
+            }.stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000L),
+                BaseScreenState.OnLoading
+            )
 
-        fun onEvents(event: CategoriesEvents) {
-            when (event) {
-                is CategoriesEvents.OnCategoryClicked -> {
-                    viewModelScope.launch {
-                        _effects.send(
-                            CategoriesEffects.NavigateToProducts(
-                                source = source.toProductSource(),
-                                category = getKindOfCategory(event.category)
-                            )
+    fun onEvents(event: CategoriesEvents) {
+        when (event) {
+            is CategoriesEvents.OnCategoryClicked -> {
+                viewModelScope.launch {
+                    _effects.send(
+                        CategoriesEffects.NavigateToProducts(
+                            source = source.toProductSource(),
+                            category = getKindOfCategory(event.category)
                         )
-                    }
-                }
-            }
-        }
-
-        private fun getKindOfCategory(category: Category): String =
-            when (source) {
-                CategorySource.FAKE_STORE -> {
-                    category.name
-                }
-
-                CategorySource.PLATZI -> {
-                    category.id
-                }
-            }
-
-        private val coroutineExceptionHandler =
-            CoroutineExceptionHandler { _, exception ->
-                _state.update { BaseScreenState.OnError(error = exception) }
-            }
-
-        private fun getCategories(source: CategorySource) =
-            viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
-                val categories = categoryRepository.getCategories(source)
-                _state.update {
-                    BaseScreenState.OnContent(
-                        content =
-                            CategoriesUiState(
-                                categories.map {
-                                    Category(
-                                        id = it.id,
-                                        name = it.name
-                                    )
-                                }
-                            )
                     )
                 }
             }
+        }
     }
+
+    private fun getKindOfCategory(category: Category): String =
+        when (source) {
+            CategorySource.FAKE_STORE -> {
+                category.name
+            }
+
+            CategorySource.PLATZI -> {
+                category.id
+            }
+        }
+
+    private val coroutineExceptionHandler =
+        CoroutineExceptionHandler { _, exception ->
+            _state.update { BaseScreenState.OnError(error = exception) }
+        }
+
+    private fun getCategories(source: CategorySource) =
+        viewModelScope.launch(ioDispatcher + coroutineExceptionHandler) {
+            val categories = categoryRepository.getCategories(source)
+            _state.update {
+                BaseScreenState.OnContent(
+                    content =
+                        CategoriesUiState(
+                            categories.map {
+                                Category(
+                                    id = it.id,
+                                    name = it.name
+                                )
+                            }
+                        )
+                )
+            }
+        }
+}

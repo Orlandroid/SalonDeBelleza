@@ -1,4 +1,5 @@
 package com.example.info.products.detalleproducto
+
 import org.koin.androidx.compose.koinViewModel
 
 import android.content.res.Configuration

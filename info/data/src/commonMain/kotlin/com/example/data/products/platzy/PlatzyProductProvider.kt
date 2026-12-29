@@ -6,23 +6,24 @@ import com.example.domain.Product
 import com.example.domain.entities.products.Category
 
 class PlatzyProductProvider
-    constructor(
-        private val api: PlatzyApi
-    ) : ProductProvider,
-        CategoryProvider {
-        override suspend fun getProducts(): List<Product> = api.getProducts().map { it.toDomain() }
+constructor(
+    private val api: PlatzyApi
+) : ProductProvider,
+    CategoryProvider {
+    override suspend fun getProducts(): List<Product> = api.getProducts().map { it.toDomain() }
 
-        override suspend fun getSingleProduct(id: Int): Product = api.getSingleProduct(id).toDomain()
+    override suspend fun getSingleProduct(id: Int): Product = api.getSingleProduct(id).toDomain()
 
-        override suspend fun getCategories(): List<Category> =
-            api.getCategories().map {
-                Category(
-                    id = it.id.toString(),
-                    name = it.name,
-                    image = it.image,
-                    slug = it.slug
-                )
-            }
+    override suspend fun getCategories(): List<Category> =
+        api.getCategories().map {
+            Category(
+                id = it.id.toString(),
+                name = it.name,
+                image = it.image,
+                slug = it.slug
+            )
+        }
 
-        override suspend fun getProductsByCategory(category: String): List<Product> = emptyList<Product>()
-    }
+    override suspend fun getProductsByCategory(category: String): List<Product> =
+        emptyList<Product>()
+}
