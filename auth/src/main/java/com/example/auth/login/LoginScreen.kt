@@ -74,9 +74,6 @@ import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
 import kotlinx.coroutines.flow.collectLatest
 
-private const val WEB_CLIENT_ID =
-    "619340747074-93lsb31bhcsp1nkptvkve9rlhecbclnd.apps.googleusercontent.com"
-
 @Composable
 fun LoginScreen(
     navController: NavController,
@@ -89,6 +86,7 @@ fun LoginScreen(
     val uiState by viewModel.state.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
     val context = LocalContext.current
+    val webClientId = stringResource(R.string.web_client_id)
 
     val googleSignInLauncher =
         rememberLauncherForActivityResult(
@@ -107,7 +105,7 @@ fun LoginScreen(
         val gso =
             GoogleSignInOptions
                 .Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                .requestIdToken(WEB_CLIENT_ID)
+                .requestIdToken(webClientId)
                 .requestEmail()
                 .build()
         val googleSignInClient = GoogleSignIn.getClient(context, gso)

@@ -81,7 +81,7 @@ data class LoginUiState(
     val showDialogPasswordOrEmailWrong: Boolean = false
 )
 
-class LoginViewModel constructor(
+class LoginViewModel(
     private val userPreferences: UserPreferences,
     private val emailValidator: EmailValidator,
     private val passwordValidator: PasswordValidator,
@@ -104,7 +104,8 @@ class LoginViewModel constructor(
     private val _effects = Channel<LoginSideEffects>()
     val effects = _effects.receiveAsFlow()
 
-    private fun getUserEmailFromPreferences(): Deferred<String> = viewModelScope.async { userPreferences.getUserEmail() ?: "" }
+    private fun getUserEmailFromPreferences(): Deferred<String> =
+        viewModelScope.async { userPreferences.getUserEmail() ?: "" }
 
     fun onEvents(event: LoginEvents) {
         when (event) {

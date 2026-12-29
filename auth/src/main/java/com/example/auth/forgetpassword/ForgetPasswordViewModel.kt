@@ -15,8 +15,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-class ForgetPasswordViewModel
-    constructor(
+class ForgetPasswordViewModel(
         private val authRepository: AuthRepository,
         @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
         private val emailValidator: EmailValidator

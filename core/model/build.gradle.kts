@@ -1,32 +1,22 @@
-import com.example.androidbase.presentation.ConfigData.MIN_SDK_VERSION
-
 plugins {
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.multiplatform)
+    id("com.android.kotlin.multiplatform.library")
 }
 
-android {
-    namespace = "com.example.model"
-    compileSdk {
-        version = release(37)
+kotlin {
+    android {
+        namespace = "com.example.model"
+        compileSdk = 37
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
     }
+    iosX64()
+    iosArm64()
+    iosSimulatorArm64()
 
-    defaultConfig {
-        minSdk = MIN_SDK_VERSION
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    sourceSets {
+        commonMain.dependencies {
+        }
     }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-
-}
-
-dependencies {
-    implementation(libs.androidCoreKtx)
-    implementation(libs.appcompat)
-    implementation(libs.material)
-    testImplementation(libs.junit4)
-    androidTestImplementation(libs.espressoCore)
-    androidTestImplementation(libs.testJunit)
 }

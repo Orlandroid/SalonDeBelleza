@@ -1,5 +1,4 @@
 package com.example.auth.signup
-import org.koin.androidx.compose.koinViewModel
 
 import android.content.res.Configuration
 import androidx.compose.foundation.Image
@@ -33,7 +32,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import org.koin.androidx.compose.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.auth.R
@@ -46,6 +44,7 @@ import com.example.core.ui.components.ToolbarConfiguration
 import com.example.core.ui.theme.SkedulyComposeTheme
 import com.example.domain.KindOfMessage
 import kotlinx.coroutines.flow.collectLatest
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun SignUpScreen(

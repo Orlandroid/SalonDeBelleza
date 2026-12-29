@@ -74,7 +74,7 @@ data class SignUpUiState(
     val showDatePicker: Boolean = false
 )
 
-class SignUpViewModel constructor(
+class SignUpViewModel(
     private val useCaseValidateForm: ValidateFormSignUpUseCase,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
     private val saveUserInformationUseCase: SaveUserInformationUseCase,
