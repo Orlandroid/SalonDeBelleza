@@ -1,10 +1,9 @@
 package com.example.data.remote.model
 
 import com.example.model.state.models.AppointmentStatus
-import java.util.UUID
 
 data class AppointmentFirebaseDto(
-    val idAppointment: String = UUID.randomUUID().toString(),
+    val idAppointment: String = "",
     val establishment: String = "",
     val employee: String = "",
     val employeeId: String = "",

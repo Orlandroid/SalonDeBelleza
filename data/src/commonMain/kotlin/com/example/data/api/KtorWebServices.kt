@@ -1,6 +1,5 @@
 package com.example.data.api
 
-import com.example.data.BuildConfig
 import com.example.data.remote.model.BranchesResponseDto
 import com.example.data.remote.model.DummyUsersResponseDto
 import com.example.data.remote.model.ServiceDto
@@ -9,10 +8,10 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 
-class KtorWebServices constructor(
-    private val client: HttpClient
+class KtorWebServices(
+    private val client: HttpClient,
+    private val baseUrl: String = "https://raw.githubusercontent.com/Orlandroid/Resources_Repos/main"
 ) : WebServices {
-    private val baseUrl = BuildConfig.API_BASE_URL_BRANCHES
 
     override suspend fun getServicios(): List<ServiceDto> =
         client

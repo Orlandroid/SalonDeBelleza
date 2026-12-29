@@ -29,7 +29,7 @@ import org.koin.dsl.module
 val dataModule = module {
     single<TimeProvider> { DefaultTimeProvider() }
     single { KtorClientProvider.client }
-    single<WebServices> { KtorWebServices(get()) }
+    single<WebServices> { KtorWebServices(get(), "https://raw.githubusercontent.com/Orlandroid/Resources_Repos/main") }
 
     single {
         Room.databaseBuilder(

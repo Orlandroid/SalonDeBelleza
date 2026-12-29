@@ -9,7 +9,6 @@ import com.example.model.state.ApiResult
 import com.example.model.state.models.AppointmentStatus
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DatabaseReference
-import com.google.firebase.database.ktx.getValue
 import kotlinx.coroutines.tasks.await
 
 class AdminRepositoryImpl
@@ -25,7 +24,7 @@ class AdminRepositoryImpl
                 for (userSnapshot in snapshot.children) {
                     for (appointmentSnapshot in userSnapshot.children) {
                         appointmentSnapshot
-                            .getValue<AppointmentFirebaseDto>()
+                            .getValue(AppointmentFirebaseDto::class.java)
                             ?.toDomain()
                             ?.let { appointment ->
                                 if (appointment.status == AppointmentStatus.CONFIRMED) {

@@ -1,82 +1,47 @@
-import com.example.androidbase.presentation.ConfigData.COMPILE_SDK_VERSION
-import com.example.androidbase.presentation.ConfigData.MIN_SDK_VERSION
-import com.example.androidbase.presentation.ConfigData.TARGET_SDK_VERSION
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 
 plugins {
-    id("com.android.library")
-    alias(libs.plugins.ksp)
-    id("kotlin-parcelize")
+    alias(libs.plugins.kotlin.multiplatform)
+    id("com.android.kotlin.multiplatform.library")
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
 }
 
-val localProps = Properties().apply {
-    val file = rootProject.file("local.properties")
-    if (file.exists()) file.inputStream().use { load(it) }
-}
-
-fun secret(name: String): String {
-    val raw = System.getenv(name) ?: localProps.getProperty(name) ?: ""
-    return "\"${raw.trim().removeSurrounding("\"")}\""
-}
-
-android {
-    namespace = "com.example.data"
-    compileSdk = COMPILE_SDK_VERSION
-
-    buildFeatures {
-        buildConfig = true
-    }
-
-    defaultConfig {
-        minSdk = MIN_SDK_VERSION
-        testOptions {
-            targetSdk = TARGET_SDK_VERSION
-        }
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        consumerProguardFiles("consumer-rules.pro")
-        buildConfigField("String", "API_BASE_URL_DUMMY_JSON", secret("API_BASE_URL_DUMMY_JSON"))
-        buildConfigField("String", "API_BASE_URL_BRANCHES", secret("API_BASE_URL_BRANCHES"))
-    }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlin {
+kotlin {
+    android {
+        namespace = "com.example.data"
+        compileSdk = 37
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_17)
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
+    }
+    iosX64()
+    iosArm64()
+    iosSimulatorArm64()
+
+    sourceSets {
+        commonMain.dependencies {
+            implementation(project(":core:model"))
+            implementation(project(":di"))
+            implementation(libs.koinCore)
+            implementation(libs.bundles.ktor)
+            implementation(libs.kotlinSerializationJson)
+        }
+        androidMain.dependencies {
+            implementation(project(":domain"))
+            implementation(libs.androidCoreKtx)
+            implementation(libs.appcompat)
+            implementation(libs.material)
+            implementation(libs.bundles.koin)
+            implementation(project.dependencies.platform(libs.firebaseBom))
+            implementation(libs.bundles.firebase)
+            implementation(libs.bundles.room)
+            implementation(libs.preferencesDataStore)
+            implementation("androidx.security:security-crypto:1.1.0")
         }
     }
 }
 
 dependencies {
-    implementation(project(":core:model"))
-    implementation(project(":domain"))
-    implementation(project(":di"))
-    implementation(libs.androidCoreKtx)
-    testImplementation(libs.junit4)
-    testImplementation(libs.appcompat)
-    androidTestImplementation(libs.testJunit)
-    androidTestImplementation(libs.espressoCore)
-    implementation(libs.bundles.room)
-    ksp(libs.roomCompiler)
-    implementation(libs.bundles.koin)
-    implementation(platform(libs.firebaseBom))
-    implementation(libs.bundles.firebase)
-    implementation(libs.kotlinSerializationJson)
-    implementation(libs.bundles.ktor)
-    implementation(libs.preferencesDataStore)
-    implementation("androidx.security:security-crypto:1.1.0")
+    add("kspAndroid", libs.roomCompiler)
 }

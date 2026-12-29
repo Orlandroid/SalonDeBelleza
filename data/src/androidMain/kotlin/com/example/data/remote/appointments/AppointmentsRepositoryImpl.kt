@@ -19,7 +19,6 @@ import com.example.model.state.getContent
 import com.example.model.state.getErrorMessage
 import com.example.model.state.isError
 import com.google.firebase.database.DatabaseReference
-import com.google.firebase.database.ktx.getValue
 import kotlinx.coroutines.tasks.await
 
 class AppointmentsRepositoryImpl
@@ -42,7 +41,7 @@ class AppointmentsRepositoryImpl
                 val snapshot = databaseReference.get().await()
                 val appointments =
                     snapshot.children.mapNotNull { child ->
-                        child.getValue<AppointmentFirebaseDto>()?.toDomain()
+                        child.getValue(AppointmentFirebaseDto::class.java)?.toDomain()
                     }
                 ApiResult.Success(appointments)
             }.getOrElse {
@@ -52,7 +51,7 @@ class AppointmentsRepositoryImpl
         override suspend fun getSingleAppointment(appointmentId: String): ApiResult<AppointmentObject> =
             runCatching {
                 val snapshot = databaseReference.child(appointmentId).get().await()
-                val appointment = snapshot.getValue<AppointmentFirebaseDto>()?.toDomain()
+                val appointment = snapshot.getValue(AppointmentFirebaseDto::class.java)?.toDomain()
                 if (appointment != null) {
                     ApiResult.Success(
                         AppointmentObject(
@@ -76,7 +75,7 @@ class AppointmentsRepositoryImpl
         override suspend fun getAppointmentById(appointmentId: String): ApiResult<Appointment> =
             runCatching {
                 val snapshot = databaseReference.child(appointmentId).get().await()
-                val appointment = snapshot.getValue<AppointmentFirebaseDto>()?.toDomain()
+                val appointment = snapshot.getValue(AppointmentFirebaseDto::class.java)?.toDomain()
                 if (appointment != null) {
                     ApiResult.Success(appointment)
                 } else {
