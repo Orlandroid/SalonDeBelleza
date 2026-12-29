@@ -144,6 +144,10 @@ fabric.properties
 
 !/gradle/wrapper/gradle-wrapper.jar
 
+# Kotlin Multiplatform
+*.klib
+.kotlin/
+
 # End of https://www.toptal.com/developers/gitignore/api/androidstudio
 
 #For ignore API_KEY_OF_GOOGLE_MAPS
