@@ -22,12 +22,7 @@ class SingUpUseCase
                 return ApiResult.Error()
             }
 
-            val userUid =
-                authResult
-                    .getContent()
-                    .user
-                    ?.uid
-                    ?: return ApiResult.Error()
+            val userUid = authResult.getContent()
 
             val walletResult = createWalletUseCase(userUid)
 

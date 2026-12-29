@@ -48,5 +48,6 @@ dependencies {
     implementation(libs.bundles.composeMaterial)
     implementation(libs.material)
     implementation(libs.bundles.baseTesting)
+    implementation(platform(libs.firebaseBom))
     implementation(libs.bundles.firebase)
 }

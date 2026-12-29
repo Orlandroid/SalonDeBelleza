@@ -11,7 +11,6 @@ import com.example.model.state.isError
 import com.example.model.state.isSuccess
 import com.example.model.state.models.UserRole
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.GoogleAuthProvider
 
 class SignInWithGoogleUseCase
     constructor(
@@ -21,8 +20,7 @@ class SignInWithGoogleUseCase
         private val firebaseAuth: FirebaseAuth
     ) {
         suspend operator fun invoke(idToken: String): ApiResult<UserRole> {
-            val credential = GoogleAuthProvider.getCredential(idToken, null)
-            val loginResult = authRepository.signInWithCredential(credential)
+            val loginResult = authRepository.signInWithGoogle(idToken)
 
             if (loginResult.isError()) {
                 return ApiResult.Error(loginResult.getErrorMessage())

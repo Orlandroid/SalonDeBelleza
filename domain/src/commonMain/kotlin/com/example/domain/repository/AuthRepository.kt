@@ -1,0 +1,23 @@
+package com.example.domain.repository
+
+import com.example.model.state.ApiResult
+
+interface AuthRepository {
+    suspend fun login(
+        email: String,
+        password: String
+    ): ApiResult<Unit>
+
+    suspend fun register(
+        email: String,
+        password: String
+    ): ApiResult<String>
+
+    suspend fun forgetPassword(email: String): ApiResult<Unit>
+
+    suspend fun signInWithGoogle(idToken: String): ApiResult<Unit>
+
+    fun getCurrentUserId(): String?
+
+    suspend fun logout(): ApiResult<Unit>
+}

@@ -3,7 +3,6 @@ package com.example.domain.usecases
 import com.example.domain.repository.AuthRepository
 import com.example.domain.repository.LoyaltyRepository
 import com.example.model.state.ApiResult
-import com.google.firebase.auth.AuthResult
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -57,9 +56,7 @@ class SingUpUseCaseTest {
     @Test
     fun `When authResult Register Return Success and createWallet Return Error `(): Unit =
         runTest {
-            val authResult = mockk<AuthResult>(relaxed = true)
-
-            coEvery { authRepository.register(any(), any()) } returns ApiResult.Success(authResult)
+            coEvery { authRepository.register(any(), any()) } returns ApiResult.Success("user-uid")
             coEvery { createWalletUseCase.invoke(any()) } returns ApiResult.Error()
 
             val signUpResult = singUpUseCase.invoke("", "")
@@ -74,9 +71,7 @@ class SingUpUseCaseTest {
     @Test
     fun `When authResult Register Return Success and createWallet Return Success `(): Unit =
         runTest {
-            val authResult = mockk<AuthResult>(relaxed = true)
-
-            coEvery { authRepository.register(any(), any()) } returns ApiResult.Success(authResult)
+            coEvery { authRepository.register(any(), any()) } returns ApiResult.Success("user-uid")
             coEvery { createWalletUseCase.invoke(any()) } returns ApiResult.Success(Unit)
             coEvery { loyaltyRepository.initializeLoyalty(any()) } returns ApiResult.Success(Unit)
 

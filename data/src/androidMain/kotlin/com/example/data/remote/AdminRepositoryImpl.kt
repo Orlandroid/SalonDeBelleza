@@ -11,8 +11,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DatabaseReference
 import kotlinx.coroutines.tasks.await
 
-class AdminRepositoryImpl
-    constructor(
+class AdminRepositoryImpl(
         @RootAppointmentsRef private val rootAppointmentsReference: DatabaseReference,
         private val firebaseAuth: FirebaseAuth
     ) : AdminRepository {

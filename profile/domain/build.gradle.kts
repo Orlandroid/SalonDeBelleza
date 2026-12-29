@@ -39,6 +39,7 @@ dependencies {
     androidTestImplementation(libs.espressoCore)
     androidTestImplementation(libs.testJunit)
     implementation(libs.bundles.koin)
+    implementation(platform(libs.firebaseBom))
     implementation(libs.bundles.firebase)
     testImplementation(libs.truth)
     testImplementation(libs.jetbrains.kotlinx.coroutines.test)
