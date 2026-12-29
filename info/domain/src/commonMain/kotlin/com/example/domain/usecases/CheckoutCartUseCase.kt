@@ -6,12 +6,12 @@ import com.example.domain.loyalty.PromotionCode
 import com.example.domain.repository.LoyaltyRepository
 import com.example.domain.repository.UserRepository
 import com.example.domain.usecases.loyalty.EarnPointsUseCase
+import com.example.domain.util.generateUuid
 import com.example.model.state.ApiResult
 import com.example.model.state.getErrorMessage
 import com.example.model.state.getResultOrNull
 import com.example.model.state.isError
 import com.example.model.state.models.TransactionType
-import java.util.UUID
 
 class CheckoutCartUseCase
     constructor(
@@ -54,7 +54,7 @@ class CheckoutCartUseCase
             earnPointsUseCase(
                 userId = userId,
                 pointsEarned = priceWithDiscount.toInt(),
-                sourceId = UUID.randomUUID().toString(),
+                sourceId = generateUuid(),
                 description = "Marketplace purchase: $description",
                 type = LoyaltyTransactionType.MARKETPLACE_PURCHASE
             )

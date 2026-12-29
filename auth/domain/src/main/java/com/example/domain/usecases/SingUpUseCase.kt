@@ -6,8 +6,7 @@ import com.example.model.state.ApiResult
 import com.example.model.state.getContent
 import com.example.model.state.isError
 
-class SingUpUseCase
-    constructor(
+class SingUpUseCase(
         private val authRepository: AuthRepository,
         private val createWalletUseCase: CreateWalletUseCase,
         private val loyaltyRepository: LoyaltyRepository
