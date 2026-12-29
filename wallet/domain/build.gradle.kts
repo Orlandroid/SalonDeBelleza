@@ -8,9 +8,7 @@ plugins {
 
 android {
     namespace = "com.example.wallet.domain"
-    compileSdk {
-        version = release(37)
-    }
+    compileSdk = 37
 
     defaultConfig {
         minSdk = MIN_SDK_VERSION

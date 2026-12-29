@@ -5,7 +5,7 @@ import com.example.androidbase.presentation.ConfigData.TEST_INSTRUMENTATION_RUNN
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("com.android.library")
+    alias(libs.plugins.android.library)
     id("kotlin-parcelize")
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.serialization)
