@@ -2,7 +2,9 @@ package com.example.domain.loyalty
 
 import com.example.domain.util.currentTimeMillis
 import com.example.domain.util.generateUuid
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class LoyaltyTransaction(
     val id: String = generateUuid(),
     val points: Int = 0,
@@ -12,6 +14,7 @@ data class LoyaltyTransaction(
     val createdAt: Long = currentTimeMillis()
 )
 
+@Serializable
 enum class LoyaltyTransactionType {
     APPOINTMENT_EARNED,
     REWARD_REDEEMED,

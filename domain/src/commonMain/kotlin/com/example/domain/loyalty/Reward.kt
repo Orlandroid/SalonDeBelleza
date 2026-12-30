@@ -1,5 +1,8 @@
 package com.example.domain.loyalty
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Reward(
     val id: String = "",
     val name: String = "",

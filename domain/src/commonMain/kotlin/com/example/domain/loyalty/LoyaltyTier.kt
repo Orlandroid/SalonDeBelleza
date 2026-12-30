@@ -1,5 +1,8 @@
 package com.example.domain.loyalty
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 enum class LoyaltyTier(
     val minPoints: Int
 ) {

@@ -1,7 +1,9 @@
 package com.example.data.remote.model
 
 import com.example.model.state.models.AppointmentStatus
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class AppointmentFirebaseDto(
     val idAppointment: String = "",
     val establishment: String = "",

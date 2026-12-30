@@ -1,7 +1,9 @@
 package com.example.domain
 
 import com.example.model.state.models.AppointmentStatus
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class Appointment(
     val idAppointment: String = "",
     val service: String = "",
