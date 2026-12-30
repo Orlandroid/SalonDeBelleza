@@ -5,7 +5,7 @@ import com.example.domain.entities.Review
 import com.example.domain.repository.ReviewRepository
 import com.example.model.state.ApiResult
 import com.google.firebase.database.DatabaseReference
-import com.google.firebase.database.ktx.getValue
+import com.google.firebase.database.getValue
 import kotlinx.coroutines.tasks.await
 
 class ReviewRepositoryImpl

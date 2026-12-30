@@ -26,6 +26,7 @@ kotlin {
             implementation(libs.koinCore)
             implementation(libs.bundles.ktor)
             implementation(libs.kotlinSerializationJson)
+            implementation(libs.bundles.gitliveFirebase)
         }
         androidMain.dependencies {
             implementation(project(":domain"))

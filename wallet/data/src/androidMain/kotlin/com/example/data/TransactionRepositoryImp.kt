@@ -5,7 +5,7 @@ import com.example.domain.transaction.TransactionRepository
 import com.example.model.state.ApiResult
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DatabaseReference
-import com.google.firebase.database.ktx.getValue
+import com.google.firebase.database.getValue
 import kotlinx.coroutines.tasks.await
 
 class TransactionRepositoryImp(
